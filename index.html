@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>北辰 · GeneralsBot 对战台</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <div class="lockup"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#62efd0" d="M20 0 25 15 39 20 25 25 20 40 15 25 1 20 15 15Z"/><path fill="#0a141d" d="M20 11 23 20 20 29 17 20Z"/></svg>
+  <h1>北辰</h1><span>GENERALS BOT</span></div>
+  <nav id="modes" hidden><button id="watch" aria-pressed="true">模拟观战</button><button id="ffa" aria-pressed="false">模拟 FFA</button><button id="play" aria-pressed="false">亲自挑战</button></nav>
+</header>
+<main>
+  <section class="theatre">
+    <div class="line toolbar"><div><strong id="mode">正在连接</strong> <span id="map"></span></div>
+      <div class="actions">
+        <select id="vision" aria-label="观战视野" hidden><option>双方视野</option><option>北辰视野</option><option>陪练视野</option></select>
+        <button id="new" hidden>换地图</button>
+      </div>
+    </div>
+    <div class="stage"><canvas id="board" aria-label="战场视图" tabindex="0"></canvas>
+      <div id="empty">等待对局</div>
+    </div>
+    <div class="line legend"><span><b>◇</b> 主将</span><span><b>⌑</b> 城池</span><span><b>△</b> 山地</span><span><b>≈</b> 沼泽</span><span><b>⋯</b> 迷雾</span></div>
+    <div class="line controls" id="controls" hidden>
+      <button class="primary" id="toggle">暂停</button>
+      <button id="step">单步</button>
+      <input type="range" min="1" value="1" max="1" aria-label="回看进度" id="seek">
+      <button id="half" aria-pressed="false" hidden>半兵</button>
+      <select id="rate" aria-label="播放速度"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option selected value="4">4×</option><option value="10">10×</option><option value="24">24×</option></select>
+      <button id="reset">重开</button>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <div class="line"><h2 id="status" role="status">准备中</h2><span id="clock"></span></div>
+      <div id="growth"></div>
+      <div class="line labels"><span>参战方</span><span>兵力</span><span>领地</span></div>
+      <div class="line row"><strong class="mint">北辰</strong><b id="a0">–</b><b id="n0">–</b></div>
+      <div class="line row"><strong class="coral" id="enemy">陪练</strong><b id="a1">–</b><b id="n1">–</b></div>
+      <div id="others"></div><div class="line graph"><span>兵力走势</span><small id="delta"></small></div>
+      <canvas id="chart" aria-label="双方兵力走势图"></canvas>
+      <a id="link" target="_blank" rel="noopener noreferrer" hidden></a>
+    </div>
+    <div class="card" id="logCard">
+      <h2 id="logTitle">北辰决策</h2><p id="why"></p>
+      <ol id="log"></ol>
+      <div id="guide" hidden>
+        <p>你执橙方，攻占北辰的主将即可获胜。开局可以先蓄兵。</p>
+        <p>选中己方格，再点相邻格出兵。每步留守 1 兵，可切换半兵。</p>
+        <p><kbd>WASD</kbd> 移动　<kbd>F</kbd> 半兵<br><kbd>G</kbd> 选主将　<kbd>空格</kbd> 暂停</p>
+        <p>暂停时可逐步对战。移动一次走一步，点「单步」原地等待。</p>
+      </div>
+    </div>
+    <p id="foot"></p>
+  </aside>
+</main>
+<script type="module" src="panel.mjs"></script>
+</body></html>
