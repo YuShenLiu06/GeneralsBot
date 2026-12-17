@@ -1,0 +1,3019 @@
+{
+  "model": "training/model_bc_v4_pro.pt",
+  "arena": "official",
+  "replayOut": "training/replay_v4_official_100_1000t.json",
+  "games": 100,
+  "nnWins": 40,
+  "legacyWins": 59,
+  "timeouts": 1,
+  "totalNnMoves": 29282,
+  "totalNnHalfMoves": 1,
+  "totalImmediateReversals": 183,
+  "maxRevStreakAcrossGames": 5,
+  "totalOscillationEvents": 2,
+  "chosenReplaySeed": 2113,
+  "chosenWinner": 0,
+  "chosenTurns": 290,
+  "summary": [
+    {
+      "seed": 2101,
+      "swap": false,
+      "arena": "official",
+      "width": 21,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 159,
+      "nnMoves": 134,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 150,
+          "tiles": 58,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 191,
+          "tiles": 80,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2102,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 18,
+      "swamps": [],
+      "winner": 0,
+      "turns": 495,
+      "nnMoves": 474,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 389,
+          "tiles": 110,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 77,
+          "tiles": 41,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2103,
+      "swap": false,
+      "arena": "official",
+      "width": 22,
+      "height": 18,
+      "swamps": [],
+      "winner": 0,
+      "turns": 284,
+      "nnMoves": 263,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 213,
+          "tiles": 89,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 183,
+          "tiles": 78,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2104,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 19,
+      "swamps": [],
+      "winner": 0,
+      "turns": 359,
+      "nnMoves": 336,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 4,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 221,
+          "tiles": 77,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 274,
+          "tiles": 93,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2105,
+      "swap": false,
+      "arena": "official",
+      "width": 22,
+      "height": 23,
+      "swamps": [],
+      "winner": 1,
+      "turns": 267,
+      "nnMoves": 242,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 211,
+          "tiles": 77,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 302,
+          "tiles": 94,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2106,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 405,
+      "nnMoves": 380,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 319,
+          "tiles": 89,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 403,
+          "tiles": 99,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2107,
+      "swap": false,
+      "arena": "official",
+      "width": 22,
+      "height": 20,
+      "swamps": [],
+      "winner": 0,
+      "turns": 364,
+      "nnMoves": 339,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 223,
+          "tiles": 86,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 234,
+          "tiles": 82,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2108,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 438,
+      "nnMoves": 414,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 6,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 528,
+          "tiles": 137,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 410,
+          "tiles": 107,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2109,
+      "swap": false,
+      "arena": "official",
+      "width": 22,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 266,
+      "nnMoves": 243,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 163,
+          "tiles": 80,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 234,
+          "tiles": 84,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2110,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 331,
+      "nnMoves": 310,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 210,
+          "tiles": 80,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 294,
+          "tiles": 75,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2111,
+      "swap": false,
+      "arena": "official",
+      "width": 23,
+      "height": 20,
+      "swamps": [],
+      "winner": 0,
+      "turns": 437,
+      "nnMoves": 413,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 3,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 428,
+          "tiles": 114,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 387,
+          "tiles": 113,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2112,
+      "swap": true,
+      "arena": "official",
+      "width": 20,
+      "height": 23,
+      "swamps": [],
+      "winner": 1,
+      "turns": 345,
+      "nnMoves": 320,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 3,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 231,
+          "tiles": 86,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 209,
+          "tiles": 82,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2113,
+      "swap": false,
+      "arena": "official",
+      "width": 21,
+      "height": 20,
+      "swamps": [],
+      "winner": 0,
+      "turns": 290,
+      "nnMoves": 268,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 3,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 230,
+          "tiles": 93,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 249,
+          "tiles": 93,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2114,
+      "swap": true,
+      "arena": "official",
+      "width": 19,
+      "height": 23,
+      "swamps": [],
+      "winner": 1,
+      "turns": 410,
+      "nnMoves": 387,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 410,
+          "tiles": 122,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 363,
+          "tiles": 74,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2115,
+      "swap": false,
+      "arena": "official",
+      "width": 23,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 409,
+      "nnMoves": 383,
+      "nnWaits": 26,
+      "nnHalfMoves": 0,
+      "immediateReversals": 5,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 681,
+          "tiles": 91,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 808,
+          "tiles": 148,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2116,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 538,
+      "nnMoves": 515,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 3,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 657,
+          "tiles": 133,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 490,
+          "tiles": 107,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2117,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 19,
+      "swamps": [],
+      "winner": 0,
+      "turns": 278,
+      "nnMoves": 251,
+      "nnWaits": 27,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 197,
+          "tiles": 77,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 203,
+          "tiles": 77,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2118,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 190,
+      "nnMoves": 166,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 114,
+          "tiles": 66,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 140,
+          "tiles": 72,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2119,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 217,
+      "nnMoves": 193,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 119,
+          "tiles": 51,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 112,
+          "tiles": 55,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2120,
+      "swap": true,
+      "arena": "official",
+      "width": 19,
+      "height": 22,
+      "swamps": [],
+      "winner": 0,
+      "turns": 353,
+      "nnMoves": 329,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 356,
+          "tiles": 91,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 522,
+          "tiles": 119,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2121,
+      "swap": false,
+      "arena": "official",
+      "width": 19,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 119,
+      "nnMoves": 97,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 102,
+          "tiles": 48,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 88,
+          "tiles": 42,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2122,
+      "swap": true,
+      "arena": "official",
+      "width": 20,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 521,
+      "nnMoves": 496,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 5,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 484,
+          "tiles": 104,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 823,
+          "tiles": 125,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2123,
+      "swap": false,
+      "arena": "official",
+      "width": 22,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 291,
+      "nnMoves": 267,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 237,
+          "tiles": 103,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 227,
+          "tiles": 86,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2124,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 577,
+      "nnMoves": 556,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 345,
+          "tiles": 107,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 421,
+          "tiles": 93,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2125,
+      "swap": false,
+      "arena": "official",
+      "width": 20,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 386,
+      "nnMoves": 363,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 176,
+          "tiles": 78,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 161,
+          "tiles": 71,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2126,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 385,
+      "nnMoves": 360,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 207,
+          "tiles": 106,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 266,
+          "tiles": 70,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2127,
+      "swap": false,
+      "arena": "official",
+      "width": 19,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 155,
+      "nnMoves": 131,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 3,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 187,
+          "tiles": 66,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 199,
+          "tiles": 74,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2128,
+      "swap": true,
+      "arena": "official",
+      "width": 19,
+      "height": 22,
+      "swamps": [],
+      "winner": 0,
+      "turns": 438,
+      "nnMoves": 416,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 341,
+          "tiles": 116,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 292,
+          "tiles": 86,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2129,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 20,
+      "swamps": [],
+      "winner": 0,
+      "turns": 327,
+      "nnMoves": 306,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 185,
+          "tiles": 75,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 115,
+          "tiles": 54,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2130,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 22,
+      "swamps": [],
+      "winner": 0,
+      "turns": 235,
+      "nnMoves": 212,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 186,
+          "tiles": 89,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 182,
+          "tiles": 82,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2131,
+      "swap": false,
+      "arena": "official",
+      "width": 21,
+      "height": 21,
+      "swamps": [],
+      "winner": 0,
+      "turns": 197,
+      "nnMoves": 171,
+      "nnWaits": 26,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 109,
+          "tiles": 61,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 90,
+          "tiles": 56,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2132,
+      "swap": true,
+      "arena": "official",
+      "width": 21,
+      "height": 23,
+      "swamps": [],
+      "winner": 0,
+      "turns": 437,
+      "nnMoves": 414,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 431,
+          "tiles": 121,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 497,
+          "tiles": 122,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2133,
+      "swap": false,
+      "arena": "official",
+      "width": 22,
+      "height": 23,
+      "swamps": [],
+      "winner": 0,
+      "turns": 338,
+      "nnMoves": 311,
+      "nnWaits": 27,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 71,
+          "tiles": 45,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 63,
+          "tiles": 43,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2134,
+      "swap": true,
+      "arena": "official",
+      "width": 20,
+      "height": 23,
+      "swamps": [],
+      "winner": 1,
+      "turns": 465,
+      "nnMoves": 440,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 9,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 599,
+          "tiles": 124,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 440,
+          "tiles": 111,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2135,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 18,
+      "swamps": [],
+      "winner": 0,
+      "turns": 231,
+      "nnMoves": 211,
+      "nnWaits": 20,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 122,
+          "tiles": 62,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 128,
+          "tiles": 66,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2136,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 23,
+      "swamps": [],
+      "winner": 1,
+      "turns": 354,
+      "nnMoves": 332,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 308,
+          "tiles": 69,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 433,
+          "tiles": 117,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2137,
+      "swap": false,
+      "arena": "official",
+      "width": 20,
+      "height": 22,
+      "swamps": [],
+      "winner": 0,
+      "turns": 358,
+      "nnMoves": 334,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 3,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 367,
+          "tiles": 113,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 347,
+          "tiles": 87,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2138,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 18,
+      "swamps": [],
+      "winner": 0,
+      "turns": 361,
+      "nnMoves": 338,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 416,
+          "tiles": 108,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 406,
+          "tiles": 113,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2139,
+      "swap": false,
+      "arena": "official",
+      "width": 20,
+      "height": 21,
+      "swamps": [],
+      "winner": 1,
+      "turns": 373,
+      "nnMoves": 350,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 3,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 341,
+          "tiles": 102,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 302,
+          "tiles": 103,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2140,
+      "swap": true,
+      "arena": "official",
+      "width": 21,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 220,
+      "nnMoves": 197,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 243,
+          "tiles": 84,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 216,
+          "tiles": 79,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2141,
+      "swap": false,
+      "arena": "official",
+      "width": 19,
+      "height": 22,
+      "swamps": [],
+      "winner": 0,
+      "turns": 248,
+      "nnMoves": 225,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 158,
+          "tiles": 81,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 136,
+          "tiles": 71,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2142,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 20,
+      "swamps": [],
+      "winner": 1,
+      "turns": 177,
+      "nnMoves": 154,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 130,
+          "tiles": 46,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 180,
+          "tiles": 72,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2143,
+      "swap": false,
+      "arena": "official",
+      "width": 19,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 512,
+      "nnMoves": 489,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 474,
+          "tiles": 112,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 714,
+          "tiles": 123,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2144,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 21,
+      "swamps": [],
+      "winner": 0,
+      "turns": 255,
+      "nnMoves": 232,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 172,
+          "tiles": 66,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 195,
+          "tiles": 72,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2145,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 20,
+      "swamps": [],
+      "winner": 1,
+      "turns": 231,
+      "nnMoves": 208,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 135,
+          "tiles": 62,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 174,
+          "tiles": 65,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2146,
+      "swap": true,
+      "arena": "official",
+      "width": 21,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 180,
+      "nnMoves": 159,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 189,
+          "tiles": 61,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 195,
+          "tiles": 84,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2147,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 19,
+      "swamps": [],
+      "winner": 0,
+      "turns": 428,
+      "nnMoves": 406,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 144,
+          "tiles": 65,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 73,
+          "tiles": 45,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2148,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 239,
+      "nnMoves": 215,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 187,
+          "tiles": 101,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 153,
+          "tiles": 61,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2149,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 18,
+      "swamps": [],
+      "winner": 0,
+      "turns": 296,
+      "nnMoves": 274,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 155,
+          "tiles": 70,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 159,
+          "tiles": 81,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2150,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 166,
+      "nnMoves": 143,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 145,
+          "tiles": 61,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 147,
+          "tiles": 66,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2151,
+      "swap": false,
+      "arena": "official",
+      "width": 19,
+      "height": 23,
+      "swamps": [],
+      "winner": 1,
+      "turns": 183,
+      "nnMoves": 160,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 152,
+          "tiles": 89,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 99,
+          "tiles": 51,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2152,
+      "swap": true,
+      "arena": "official",
+      "width": 21,
+      "height": 18,
+      "swamps": [],
+      "winner": 0,
+      "turns": 491,
+      "nnMoves": 468,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 346,
+          "tiles": 109,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 277,
+          "tiles": 86,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2153,
+      "swap": false,
+      "arena": "official",
+      "width": 23,
+      "height": 19,
+      "swamps": [],
+      "winner": 0,
+      "turns": 247,
+      "nnMoves": 224,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 4,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 200,
+          "tiles": 86,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 188,
+          "tiles": 86,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2154,
+      "swap": true,
+      "arena": "official",
+      "width": 20,
+      "height": 19,
+      "swamps": [],
+      "winner": 0,
+      "turns": 296,
+      "nnMoves": 272,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 176,
+          "tiles": 81,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 242,
+          "tiles": 88,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2155,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 23,
+      "swamps": [],
+      "winner": 0,
+      "turns": 138,
+      "nnMoves": 115,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 127,
+          "tiles": 64,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 131,
+          "tiles": 72,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2156,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 19,
+      "swamps": [],
+      "winner": 0,
+      "turns": 146,
+      "nnMoves": 124,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 78,
+          "tiles": 54,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 75,
+          "tiles": 50,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2157,
+      "swap": false,
+      "arena": "official",
+      "width": 23,
+      "height": 19,
+      "swamps": [],
+      "winner": 0,
+      "turns": 141,
+      "nnMoves": 116,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 60,
+          "tiles": 44,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 67,
+          "tiles": 49,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2158,
+      "swap": true,
+      "arena": "official",
+      "width": 20,
+      "height": 23,
+      "swamps": [],
+      "winner": 1,
+      "turns": 359,
+      "nnMoves": 336,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 291,
+          "tiles": 84,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 488,
+          "tiles": 109,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2159,
+      "swap": false,
+      "arena": "official",
+      "width": 20,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 416,
+      "nnMoves": 392,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 419,
+          "tiles": 105,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 369,
+          "tiles": 92,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2160,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 20,
+      "swamps": [],
+      "winner": 0,
+      "turns": 295,
+      "nnMoves": 271,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 187,
+          "tiles": 88,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 199,
+          "tiles": 94,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2161,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 366,
+      "nnMoves": 345,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 343,
+          "tiles": 102,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 252,
+          "tiles": 77,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2162,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 21,
+      "swamps": [],
+      "winner": 0,
+      "turns": 299,
+      "nnMoves": 275,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 172,
+          "tiles": 87,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 171,
+          "tiles": 86,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2163,
+      "swap": false,
+      "arena": "official",
+      "width": 23,
+      "height": 20,
+      "swamps": [],
+      "winner": 1,
+      "turns": 321,
+      "nnMoves": 296,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 368,
+          "tiles": 113,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 305,
+          "tiles": 89,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2164,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 21,
+      "swamps": [],
+      "winner": 1,
+      "turns": 118,
+      "nnMoves": 93,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 139,
+          "tiles": 62,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 123,
+          "tiles": 57,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2165,
+      "swap": false,
+      "arena": "official",
+      "width": 19,
+      "height": 21,
+      "swamps": [],
+      "winner": 1,
+      "turns": 282,
+      "nnMoves": 258,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 330,
+          "tiles": 130,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 179,
+          "tiles": 65,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2166,
+      "swap": true,
+      "arena": "official",
+      "width": 21,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 279,
+      "nnMoves": 253,
+      "nnWaits": 26,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 158,
+          "tiles": 69,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 148,
+          "tiles": 65,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2167,
+      "swap": false,
+      "arena": "official",
+      "width": 23,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 206,
+      "nnMoves": 182,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 241,
+          "tiles": 75,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 248,
+          "tiles": 73,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2168,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 21,
+      "swamps": [],
+      "winner": 1,
+      "turns": 265,
+      "nnMoves": 240,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 3,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 220,
+          "tiles": 62,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 220,
+          "tiles": 87,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2169,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 389,
+      "nnMoves": 368,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 290,
+          "tiles": 117,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 162,
+          "tiles": 54,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2170,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 23,
+      "swamps": [],
+      "winner": 0,
+      "turns": 193,
+      "nnMoves": 169,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 3,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 152,
+          "tiles": 78,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 128,
+          "tiles": 64,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2171,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 416,
+      "nnMoves": 393,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 199,
+          "tiles": 84,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 352,
+          "tiles": 96,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2172,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 441,
+      "nnMoves": 420,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 5,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 408,
+          "tiles": 78,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 426,
+          "tiles": 119,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2173,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 464,
+      "nnMoves": 442,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 318,
+          "tiles": 99,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 293,
+          "tiles": 71,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2174,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 20,
+      "swamps": [],
+      "winner": 1,
+      "turns": 192,
+      "nnMoves": 169,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 134,
+          "tiles": 64,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 126,
+          "tiles": 58,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2175,
+      "swap": false,
+      "arena": "official",
+      "width": 22,
+      "height": 19,
+      "swamps": [],
+      "winner": null,
+      "turns": 1000,
+      "nnMoves": 975,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 4,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 1161,
+          "tiles": 155,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 828,
+          "tiles": 84,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2176,
+      "swap": true,
+      "arena": "official",
+      "width": 20,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 548,
+      "nnMoves": 523,
+      "nnWaits": 25,
+      "nnHalfMoves": 1,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 227,
+          "tiles": 95,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 302,
+          "tiles": 94,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2177,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 362,
+      "nnMoves": 337,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 411,
+          "tiles": 97,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 556,
+          "tiles": 103,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2178,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 19,
+      "swamps": [],
+      "winner": 0,
+      "turns": 296,
+      "nnMoves": 273,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 284,
+          "tiles": 122,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 209,
+          "tiles": 72,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2179,
+      "swap": false,
+      "arena": "official",
+      "width": 23,
+      "height": 22,
+      "swamps": [],
+      "winner": 0,
+      "turns": 151,
+      "nnMoves": 129,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 155,
+          "tiles": 61,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 145,
+          "tiles": 52,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2180,
+      "swap": true,
+      "arena": "official",
+      "width": 21,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 233,
+      "nnMoves": 209,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 199,
+          "tiles": 77,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 168,
+          "tiles": 81,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2181,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 21,
+      "swamps": [],
+      "winner": 0,
+      "turns": 389,
+      "nnMoves": 365,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 6,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 366,
+          "tiles": 108,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 313,
+          "tiles": 80,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2182,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 21,
+      "swamps": [],
+      "winner": 1,
+      "turns": 178,
+      "nnMoves": 152,
+      "nnWaits": 26,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 209,
+          "tiles": 91,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 207,
+          "tiles": 80,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2183,
+      "swap": false,
+      "arena": "official",
+      "width": 18,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 330,
+      "nnMoves": 309,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 231,
+          "tiles": 74,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 257,
+          "tiles": 103,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2184,
+      "swap": true,
+      "arena": "official",
+      "width": 19,
+      "height": 18,
+      "swamps": [],
+      "winner": 0,
+      "turns": 154,
+      "nnMoves": 131,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 135,
+          "tiles": 61,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 127,
+          "tiles": 45,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2185,
+      "swap": false,
+      "arena": "official",
+      "width": 20,
+      "height": 18,
+      "swamps": [],
+      "winner": 0,
+      "turns": 427,
+      "nnMoves": 406,
+      "nnWaits": 21,
+      "nnHalfMoves": 0,
+      "immediateReversals": 15,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 475,
+          "tiles": 84,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 570,
+          "tiles": 130,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2186,
+      "swap": true,
+      "arena": "official",
+      "width": 21,
+      "height": 20,
+      "swamps": [],
+      "winner": 1,
+      "turns": 450,
+      "nnMoves": 425,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 457,
+          "tiles": 132,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 401,
+          "tiles": 94,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2187,
+      "swap": false,
+      "arena": "official",
+      "width": 21,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 171,
+      "nnMoves": 147,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 152,
+          "tiles": 52,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 151,
+          "tiles": 60,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2188,
+      "swap": true,
+      "arena": "official",
+      "width": 19,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 444,
+      "nnMoves": 422,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 362,
+          "tiles": 136,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 327,
+          "tiles": 93,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2189,
+      "swap": false,
+      "arena": "official",
+      "width": 20,
+      "height": 20,
+      "swamps": [],
+      "winner": 0,
+      "turns": 362,
+      "nnMoves": 340,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 508,
+          "tiles": 124,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 471,
+          "tiles": 94,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2190,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 364,
+      "nnMoves": 341,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 375,
+          "tiles": 107,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 320,
+          "tiles": 81,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2191,
+      "swap": false,
+      "arena": "official",
+      "width": 21,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 179,
+      "nnMoves": 156,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 178,
+          "tiles": 69,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 169,
+          "tiles": 77,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2192,
+      "swap": true,
+      "arena": "official",
+      "width": 18,
+      "height": 22,
+      "swamps": [],
+      "winner": 0,
+      "turns": 143,
+      "nnMoves": 118,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 63,
+          "tiles": 42,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 61,
+          "tiles": 47,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2193,
+      "swap": false,
+      "arena": "official",
+      "width": 19,
+      "height": 20,
+      "swamps": [],
+      "winner": 0,
+      "turns": 186,
+      "nnMoves": 163,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 0,
+      "maxRevStreak": 0,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 117,
+          "tiles": 60,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 108,
+          "tiles": 54,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2194,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 18,
+      "swamps": [],
+      "winner": 1,
+      "turns": 186,
+      "nnMoves": 163,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 151,
+          "tiles": 57,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 143,
+          "tiles": 69,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2195,
+      "swap": false,
+      "arena": "official",
+      "width": 20,
+      "height": 19,
+      "swamps": [],
+      "winner": 1,
+      "turns": 206,
+      "nnMoves": 184,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 171,
+          "tiles": 71,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 168,
+          "tiles": 65,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2196,
+      "swap": true,
+      "arena": "official",
+      "width": 22,
+      "height": 22,
+      "swamps": [],
+      "winner": 1,
+      "turns": 486,
+      "nnMoves": 461,
+      "nnWaits": 25,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 306,
+          "tiles": 92,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 536,
+          "tiles": 104,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2197,
+      "swap": false,
+      "arena": "official",
+      "width": 19,
+      "height": 23,
+      "swamps": [],
+      "winner": 1,
+      "turns": 127,
+      "nnMoves": 103,
+      "nnWaits": 24,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 98,
+          "tiles": 46,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 90,
+          "tiles": 52,
+          "dead": false
+        }
+      ]
+    },
+    {
+      "seed": 2198,
+      "swap": true,
+      "arena": "official",
+      "width": 23,
+      "height": 23,
+      "swamps": [],
+      "winner": 0,
+      "turns": 534,
+      "nnMoves": 512,
+      "nnWaits": 22,
+      "nnHalfMoves": 0,
+      "immediateReversals": 2,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 657,
+          "tiles": 142,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 656,
+          "tiles": 121,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2199,
+      "swap": false,
+      "arena": "official",
+      "width": 20,
+      "height": 23,
+      "swamps": [],
+      "winner": 0,
+      "turns": 252,
+      "nnMoves": 229,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 1,
+      "maxRevStreak": 1,
+      "oscillationEvents": 0,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 212,
+          "tiles": 78,
+          "dead": false
+        },
+        {
+          "i": 1,
+          "total": 170,
+          "tiles": 64,
+          "dead": true
+        }
+      ]
+    },
+    {
+      "seed": 2200,
+      "swap": true,
+      "arena": "official",
+      "width": 21,
+      "height": 20,
+      "swamps": [],
+      "winner": 1,
+      "turns": 184,
+      "nnMoves": 161,
+      "nnWaits": 23,
+      "nnHalfMoves": 0,
+      "immediateReversals": 10,
+      "maxRevStreak": 5,
+      "oscillationEvents": 2,
+      "finalScores": [
+        {
+          "i": 0,
+          "total": 143,
+          "tiles": 70,
+          "dead": true
+        },
+        {
+          "i": 1,
+          "total": 213,
+          "tiles": 93,
+          "dead": false
+        }
+      ]
+    }
+  ]
+}

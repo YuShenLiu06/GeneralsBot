@@ -1,0 +1,21 @@
+# OS & editor
+.DS_Store
+Thumbs.db
+
+# Python environment & cache
+training/.venv/
+training/__pycache__/
+*.pyc
+
+# Large generated training datasets (~15 GB) — transfer over LAN or regenerate
+training/data/
+
+# Intermediate checkpoints, eval dumps & single-game replays
+training/model_*.pt
+!training/model_bc_v4_pro.pt
+training/weights_snapshot*.json
+!training/weights_snapshot_v4_pro.json
+training/eval_*.json
+!training/eval_official_v4_100_1000t.json
+!training/eval_official_v4_100_1000t_moves.json
+training/replay_*.json

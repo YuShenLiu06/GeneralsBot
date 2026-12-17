@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北辰 1v1 · 全样本交互回放工作台</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131822;
+      --panel2: #1a2130;
+      --border: #273247;
+      --fg: #eef2f9;
+      --muted: #8c9bb5;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --land: #242c3c;
+      --wall: #0f131a;
+      --fog: #090c12;
+      --swamp: #3d3456;
+      --city: #4b5563;
+    }
+    html.light {
+      --bg: #f3f5f9;
+      --panel: #ffffff;
+      --panel2: #eef2f7;
+      --border: #d5dde9;
+      --fg: #111827;
+      --muted: #5b677c;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --green: #15803d;
+      --amber: #d97706;
+      --purple: #9333ea;
+      --land: #e2e8f0;
+      --wall: #64748b;
+      --fog: #cbd5e1;
+      --swamp: #c4b5fd;
+      --city: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .app {
+      display: grid;
+      grid-template-columns: 310px minmax(420px, 1fr) 330px;
+      gap: 12px;
+      padding: 12px;
+      min-height: 100vh;
+      max-width: 1720px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1180px) {
+      .app { grid-template-columns: 280px 1fr; }
+      .right-col { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    }
+    @media (max-width: 820px) {
+      .app { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .subcard {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px;
+    }
+    .col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    h1 { font-size: 15px; margin: 0; font-weight: 700; }
+    h2 { font-size: 13px; margin: 0; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all .12s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.primary, .btn[data-active="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .input, select {
+      background: var(--panel2);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      outline: none;
+    }
+    .input:focus, select:focus { border-color: var(--primary); }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pill[data-active="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - 280px);
+      min-height: 260px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .match-item {
+      width: 100%;
+      text-align: left;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: border-color .12s ease;
+    }
+    .match-item:hover { border-color: var(--primary); }
+    .match-item[data-selected="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary) inset;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .badge.win { color: var(--green); border-color: var(--green); }
+    .badge.tie { color: var(--amber); border-color: var(--amber); }
+    .badge.loss { color: var(--red); border-color: var(--red); }
+    .badge.half { color: var(--purple); border-color: var(--purple); }
+    .badge.official { color: var(--primary); border-color: var(--primary); }
+    .badge.legacy { color: var(--muted); border-color: var(--border); }
+    .canvas-stage {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      overflow: auto;
+      position: relative;
+    }
+    canvas#board {
+      display: block;
+      border-radius: 8px;
+      cursor: crosshair;
+      max-width: 100%;
+      height: auto;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width .1s linear; }
+    .scrubber-wrap { position: relative; padding-top: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .marker-track {
+      position: relative;
+      height: 8px;
+      margin-top: -2px;
+    }
+    .marker-dot {
+      position: absolute;
+      top: 1px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      cursor: pointer;
+    }
+    .ch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+    .ch-btn {
+      text-align: left;
+      padding: 3px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--fg);
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .ch-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--border);
+    }
+    .ch-dot.on { background: var(--green); }
+    .ch-btn[data-active="true"] .ch-dot.on { background: #ffffff; }
+    .ch-btn.dimmed { opacity: 0.62; }
+    .diag-box {
+      border: 1px solid var(--green);
+      background: rgba(22, 163, 74, 0.08);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 11px;
+    }
+    .ch-btn[data-active="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .status-toast {
+      position: absolute;
+      inset: 12px auto auto 12px;
+      background: rgba(11, 14, 20, 0.85);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: none;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- ================================================================ -->
+    <!-- LEFT COLUMN: SAMPLE LIBRARY & LIVE RUNNER                        -->
+    <!-- ================================================================ -->
+    <aside class="col">
+      <div class="card col">
+        <div class="between">
+          <div>
+            <h1>🎮 北辰全样本回放台 <span class="badge mono" style="font-size:10px">V4</span></h1>
+            <div class="muted">100局V4实战(1000T) · 256局训练样本 · 任意种子现场跑</div>
+          </div>
+          <button id="themeToggle" class="btn" title="切换浅色/深色">🌙</button>
+        </div>
+
+        <div class="tabs">
+          <button class="btn" data-src="v2" data-active="true">🏆 V4实战</button>
+          <button class="btn" data-src="teacher" data-active="false">🎓 训练样本</button>
+          <button class="btn" data-src="live" data-active="false">⚡ 现场开打</button>
+        </div>
+
+        <!-- V2 & Teacher Browser Panel -->
+        <div id="browserPanel" class="col">
+          <div class="row">
+            <input id="seedSearch" class="input mono" style="flex:1;min-width:110px" placeholder="搜 Seed (如 1020 / 42)..." />
+            <button id="prevGameBtn" class="btn" title="上一局">↑</button>
+            <button id="nextGameBtn" class="btn" title="下一局">↓</button>
+          </div>
+          <div id="filterPills" class="pills"></div>
+          <div id="listSummary" class="muted mono">加载目录中...</div>
+          <div id="matchList" class="match-list"></div>
+        </div>
+
+        <!-- Live Custom Seed Runner Panel -->
+        <div id="livePanel" class="col" style="display:none">
+          <div class="subcard col">
+            <div class="muted">输入任意种子号，直接调用本地引擎与真实 PyTorch 模型 (`model_bc_v4_pro.pt`) 现场对弈并回放！</div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="muted">地图种子 Seed</label>
+                <div class="row" style="gap:4px">
+                  <input id="liveSeed" type="number" min="1" max="999999" value="2026" class="input mono" style="width:100%" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="muted">随机一个</label>
+                <button id="randSeedBtn" class="btn">🎲 随机种子</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="muted">地图规则</label>
+              <select id="liveArena">
+                <option value="official" selected>🏛️ 官方 1v1 地图 (无沼泽/集群山/平衡城)</option>
+                <option value="legacy">🧪 旧版 arena.mjs</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="muted">对战组合</label>
+              <select id="liveMode">
+                <option value="v2_legacy">🔵 V4 模型 vs 🔴 老北辰 (strategy.mjs)</option>
+                <option value="v2_v2">🔵 V4 模型 vs 🔴 V4 镜像内战</option>
+                <option value="v2_challenger">🔵 V4 模型 vs 🔴 挑战者 (challenger)</option>
+                <option value="v2_expand">🔵 V4 模型 vs 🔴 扩地基线 (expand)</option>
+                <option value="v2_rush">🔵 V4 模型 vs 🔴 速攻基线 (rush)</option>
+                <option value="legacy_challenger">🔵 老北辰 vs 🔴 挑战者 (纯规则秒跑)</option>
+                <option value="legacy_legacy">🔵 老北辰 vs 🔴 老北辰镜像</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="muted">先后手/出生位</label>
+                <select id="liveSwap">
+                  <option value="0">常规位 (蓝先手)</option>
+                  <option value="1">换边位 (红先手)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="muted">回合上限</label>
+                <select id="liveCap">
+                  <option value="500">500 步</option>
+                  <option value="1000" selected>1000 步</option>
+                  <option value="1500">1500 步</option>
+                </select>
+              </div>
+            </div>
+            <button id="runLiveBtn" class="btn primary" style="padding:8px">⚡ 现场开打并进入回放</button>
+            <div id="liveStatus" class="muted mono"></div>
+          </div>
+          <div class="subcard col">
+            <h2>📜 刚才现场跑过的对局</h2>
+            <div id="liveHistory" class="col" style="gap:6px"><div class="muted">暂无记录，点上方按钮立刻开打一局。</div></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================================================================ -->
+    <!-- CENTER COLUMN: BOARD CANVAS, PLAYBACK, BOOKMARKS                 -->
+    <!-- ================================================================ -->
+    <main class="col">
+      <!-- Header Banner -->
+      <div class="card between">
+        <div style="min-width:0">
+          <div class="row">
+            <h1 id="matchTitle">加载中...</h1>
+            <span id="matchResultBadge" class="badge">--</span>
+            <span id="matchArenaBadge" class="badge">--</span>
+          </div>
+          <div id="matchMeta" class="muted mono" style="margin-top:2px">--</div>
+        </div>
+        <div class="row">
+          <button id="diagToggleBtn" class="btn" title="让老北辰逐帧批改 V4，标出关键失误与绿色建议箭头">🩺 找错复盘</button>
+          <button class="btn" data-view="god" data-active="true">🌍 上帝全图</button>
+          <button class="btn" data-view="blue" data-active="false">🔵 蓝方迷雾</button>
+          <button class="btn" data-view="red" data-active="false">🔴 红方迷雾</button>
+        </div>
+      </div>
+
+      <!-- Canvas Stage -->
+      <div class="canvas-stage">
+        <div id="stageToast" class="status-toast">正在加载对局...</div>
+        <canvas id="board"></canvas>
+      </div>
+
+      <!-- Playback Transport & Timeline -->
+      <div class="card col">
+        <div class="between">
+          <div class="row">
+            <button id="btnFirst" class="btn" title="回到第1步">⏮</button>
+            <button id="btnPrev" class="btn" title="上一步 (←)">◀ 上步</button>
+            <button id="btnPlay" class="btn primary" style="min-width:80px">▶ 播放</button>
+            <button id="btnNext" class="btn" title="下一步 (→)">下步 ▶</button>
+            <button id="btnLast" class="btn" title="跳到终局">⏭</button>
+            <select id="speedSel" title="播放速度">
+              <option value="500">2 步/秒</option>
+              <option value="200">5 步/秒</option>
+              <option value="120" selected>8 步/秒</option>
+              <option value="60">16 步/秒</option>
+              <option value="25">40 步/秒</option>
+            </select>
+          </div>
+          <div class="row mono">
+            <span id="turnCounter" style="font-weight:700;font-size:14px">Turn 1 / 1</span>
+            <span id="cycleBadge" class="badge">距全图+1: 49步</span>
+          </div>
+        </div>
+
+        <div class="scrubber-wrap">
+          <input id="turnSlider" type="range" min="0" max="0" value="0" />
+          <div id="markerTrack" class="marker-track"></div>
+        </div>
+
+        <div class="between">
+          <div id="bookmarkRow" class="pills"></div>
+          <div class="muted">快捷键：Space 播放 · ←/→ 单步 · Shift+←/→ 跳10步 · 1/2/3 切视角</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- RIGHT COLUMN: TELEMETRY, DECISIONS & 16-CHANNEL X-RAY            -->
+    <!-- ================================================================ -->
+    <aside class="col right-col">
+      <!-- Live Scoreboard & Troop Trend -->
+      <div class="card col">
+        <div class="between">
+          <h2>⚔️ 实时兵力 &amp; 领地走势</h2>
+          <span id="leadBadge" class="muted mono">--</span>
+        </div>
+        <div class="col" style="gap:6px">
+          <div class="between mono" style="font-size:12px">
+            <span id="blueLabel" style="color:var(--blue);font-weight:700">🔵 蓝方</span>
+            <span id="blueStats">1兵 · 1格</span>
+          </div>
+          <div class="bar-bg"><div id="blueBar" class="bar-fill" style="width:50%;background:var(--blue)"></div></div>
+          <div class="between mono" style="font-size:12px">
+            <span id="redLabel" style="color:var(--red);font-weight:700">🔴 红方</span>
+            <span id="redStats">1兵 · 1格</span>
+          </div>
+          <div class="bar-bg"><div id="redBar" class="bar-fill" style="width:50%;background:var(--red)"></div></div>
+        </div>
+        <div id="trendSvgWrap"></div>
+      </div>
+
+      <!-- Blue & Red Current Turn Decision -->
+      <div class="card col">
+        <div class="between">
+          <h2 id="blueBrainTitle" style="color:var(--blue)">🔵 蓝方当步决策</h2>
+          <span id="blueMetaBadge" class="badge mono">--</span>
+        </div>
+        <div id="blueMoveBox" class="subcard mono" style="font-weight:600">--</div>
+        <div id="blueDetailBox" class="col" style="gap:6px"></div>
+        <div id="diagPanel" class="diag-box col" style="display:none;gap:5px"></div>
+
+        <div style="border-top:1px solid var(--border);padding-top:8px;margin-top:2px" class="col">
+          <div class="between">
+            <h2 style="color:var(--red)">🔴 红方当步决策</h2>
+            <span id="redReasonBadge" class="badge">--</span>
+          </div>
+          <div id="redMoveBox" class="subcard mono">--</div>
+        </div>
+      </div>
+
+      <!-- 16-Channel X-Ray Overlay & Clicked Tile Inspector -->
+      <div class="card col">
+        <div class="between">
+          <h2>🔬 18 通道模型透视镜 (含隘口/T50)</h2>
+          <button id="clearXrayBtn" class="btn" style="padding:2px 7px">关闭透视</button>
+        </div>
+        <div class="muted" id="xrayDesc">绿点 = 当前帧有非零信号；点击任意通道叠画特征热力图！</div>
+        <div id="xrayStats" class="muted mono" style="font-size:11px;display:none"></div>
+        <div id="chGrid" class="ch-grid"></div>
+        <div id="tileInspector" class="subcard mono" style="font-size:11px">
+          💡 点击棋盘上任意一格，查看该格真实坐标、兵力与全部关键通道数值。
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    import {createArena} from '/engine/arena.mjs';
+    import {createOfficialArena} from '/engine/official_arena.mjs';
+    import {createTracker} from '/engine/features.mjs';
+
+    // =========================================================================
+    // 1. CHANNEL METADATA (Matches training/features.mjs 100%)
+    // =========================================================================
+    const CH_META = [
+      {i:0,  name:'Ch0 我方领地',   desc:'我方格子=1，其余=0。'},
+      {i:1,  name:'Ch1 可见敌地',   desc:'当前视野内敌方格子=1。'},
+      {i:2,  name:'Ch2 山脉/未知塔', desc:'山脉及迷雾下山/塔轮廓=1。'},
+      {i:3,  name:'Ch3 迷雾覆盖',   desc:'当前处于战争迷雾中的格子=1。'},
+      {i:4,  name:'Ch4 可见城池',   desc:'视野内中立或已占城池=1。'},
+      {i:5,  name:'Ch5 沼泽扣兵',   desc:'沼泽格=1（每2步扣1兵）。'},
+      {i:6,  name:'Ch6 双方主将',   desc:'我王=+1，可见敌王=-1。'},
+      {i:7,  name:'Ch7 兵力对数',   desc:'±log(1+兵力)/5，我正敌负。'},
+      {i:8,  name:'Ch8 局内进度',   desc:'min(1, turn/500) 全图广播常量。'},
+      {i:9,  name:'Ch9 增兵倒计时', desc:'(turn%50)/50，提示何时全图+1。'},
+      {i:10, name:'Ch10 近期足迹',  desc:'最近6步走过格按 [1.0→0.1] 衰减，防乒乓！'},
+      {i:11, name:'Ch11 迷雾记忆',  desc:'记住曾见过但进迷雾的敌地(+0.6)与城池(+1.0)。'},
+      {i:12, name:'Ch12 贝叶斯雷达', desc:'升级版：距离 × T50 增速匹配山体开阔度 × 接触方向，锁老王象限！'},
+      {i:13, name:'Ch13 总兵力差',  desc:'tanh((我兵-敌兵)/50) 全局兵力优劣。'},
+      {i:14, name:'Ch14 领地格数差', desc:'tanh((我地-敌地)/25) 全局地盘优劣。'},
+      {i:15, name:'Ch15 敌兵暴跌',  desc:'监测敌总兵突然掉血（刚吃40+兵中立塔信号）。'},
+      {i:16, name:'Ch16 天然隘口',  desc:'第1步仅凭公开山体算出的最小割瓶颈走廊（防线哨兵位）！'},
+      {i:17, name:'Ch17 T50快照',   desc:'T50(官方25轮) 锁存的对手地差快照，整局记住开局地形快慢！'},
+    ];
+
+    // =========================================================================
+    // 2. APP STATE
+    // =========================================================================
+    const state = {
+      src: 'v2',           // 'v2' | 'teacher' | 'live'
+      v2Games: [],
+      teacherGames: null,
+      liveHistory: [],
+      filter: 'all',
+      search: '',
+      activeKey: '',       // e.g. 'v2:1020'
+      replay: null,        // raw JSON from server
+      sim: null,           // reconstructed frames + events
+      turnIdx: 0,
+      view: 'god',         // 'god' | 'blue' | 'red'
+      xrayCh: -1,          // -1 = off, 0..15 = channel overlay
+      selectedTile: -1,
+      diagOn: false,
+      diagData: null,
+      playing: false,
+      timer: null,
+    };
+    const GLOBAL_CHANNELS = new Set([8, 9, 13, 14, 15, 17]);
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('stageToast');
+      if (!msg) { el.style.display = 'none'; return; }
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    // =========================================================================
+    // 3. EXACT CLIENT-SIDE FRAME & 16-CHANNEL RECONSTRUCTION
+    // =========================================================================
+    function reconstructMatch(data) {
+      const {seed, swap, width: W, height: H, moves, reasons, kind} = data;
+      const N = W * H;
+      const arena = data.arena === 'official'
+        ? createOfficialArena({seed, swap, width: W, height: H})
+        : createArena({seed, swap, width: W, height: H});
+      const tracker = createTracker();
+
+      // Reconstruct static map info (cities & swamps) cleanly by scanning arena views + step
+      const frames = [];
+      const events = [];
+      let seenEnemyGen = false;
+      let firstMoveLogged = false;
+      let prevBlue = null;
+      const knownCities = new Set();
+
+      for (let i = 0; i <= moves.length; i++) {
+        const v0 = arena.view(0);
+        const v1 = arena.view(1);
+        for (const c of v0.cities) knownCities.add(c);
+        for (const c of v1.cities) knownCities.add(c);
+
+        // Compute true exact 18-channel planes from blue's fog view!
+        const planes1d = tracker.encodePlanes(v0);
+        const numCh = planes1d.length;
+        const flatPlanes = new Float32Array(numCh * N);
+        for (let ch = 0; ch < numCh; ch++) {
+          flatPlanes.set(planes1d[ch], ch * N);
+        }
+
+        // Merge god view from v0 + v1 (plus remember previously discovered terrain)
+        const owners = new Int8Array(N);
+        const units = new Uint16Array(N);
+        const vis0 = new Uint8Array(N);
+        const vis1 = new Uint8Array(N);
+        for (let k = 0; k < N; k++) {
+          if (v0.terrain[k] >= -2) vis0[k] = 1;
+          if (v1.terrain[k] >= -2) vis1[k] = 1;
+          if (v0.terrain[k] >= -2) {
+            owners[k] = v0.terrain[k];
+            units[k] = v0.armies[k];
+          } else if (v1.terrain[k] >= -2) {
+            owners[k] = v1.terrain[k];
+            units[k] = v1.armies[k];
+          } else {
+            owners[k] = v0.terrain[k]; // -3 fog or -4 unknown wall/city
+          }
+        }
+
+        const row = i < moves.length ? moves[i] : null;
+        const m0 = row && row[0] >= 0 ? {from: row[0], to: row[1], half: Boolean(row[2])} : null;
+        const m1 = row && row[3] >= 0 ? {from: row[3], to: row[4], half: Boolean(row[5])} : null;
+
+        // Detect notable events for timeline markers & quick jump buttons
+        if (!firstMoveLogged && m0) {
+          firstMoveLogged = true;
+          events.push({idx: i, turn: v0.turn, kind: 'start', label: `首动 T${v0.turn}`, color: '#3b82f6'});
+        }
+        if (m0?.half) {
+          events.push({idx: i, turn: v0.turn, kind: 'half', label: `分兵½ T${v0.turn}`, color: '#a855f7'});
+        }
+        if (!seenEnemyGen && v0.generals[1] >= 0) {
+          seenEnemyGen = true;
+          events.push({idx: i, turn: v0.turn, kind: 'spot', label: `发现敌王 T${v0.turn}`, color: '#f59e0b'});
+        }
+        if (m0 && prevBlue && m0.from === prevBlue.to && m0.to === prevBlue.from) {
+          events.push({idx: i, turn: v0.turn, kind: 'rev', label: `回头 T${v0.turn}`, color: '#ef4444'});
+        }
+        prevBlue = m0;
+
+        frames.push({
+          turn: v0.turn,
+          scores: v0.scores.map(s => ({total: s.total, tiles: s.tiles, dead: s.dead})),
+          generals: [
+            v0.generals[0] >= 0 ? v0.generals[0] : v1.generals[0],
+            v1.generals[1] >= 0 ? v1.generals[1] : v0.generals[1],
+          ],
+          owners,
+          units,
+          vis0,
+          vis1,
+          v0Terrain: Int8Array.from(v0.terrain),
+          v0Armies: Uint16Array.from(v0.armies),
+          v1Terrain: Int8Array.from(v1.terrain),
+          v1Armies: Uint16Array.from(v1.armies),
+          swamps: new Set(v0.swamps),
+          planes: flatPlanes,
+          row,
+          m0,
+          m1,
+        });
+
+        if (i < moves.length) {
+          tracker.recordMove(m0);
+          arena.step([m0, m1]);
+        }
+      }
+
+      // Back-fill God View with any tiles revealed later in the match so God View shows clean discovered map
+      const knownStaticWall = new Uint8Array(N);
+      for (const f of frames) {
+        for (let k = 0; k < N; k++) {
+          if (f.owners[k] === -2) knownStaticWall[k] = 1;
+        }
+      }
+      for (const f of frames) {
+        for (let k = 0; k < N; k++) {
+          if (f.owners[k] < -2 && knownStaticWall[k]) f.owners[k] = -2;
+        }
+      }
+
+      if (data.winner !== null && frames.length > 2) {
+        events.push({
+          idx: Math.max(0, frames.length - 2),
+          turn: frames[frames.length - 2].turn,
+          kind: 'kill',
+          label: data.winner === 0 ? `蓝斩杀 T${frames[frames.length - 2].turn}` : `红斩杀 T${frames[frames.length - 2].turn}`,
+          color: '#22c55e',
+        });
+      }
+
+      return {W, H, N, frames, events, knownCities, reasons, kind, data};
+    }
+
+    // =========================================================================
+    // 4. CANVAS RENDERER (HIGH-DPI + X-RAY 16-CHANNEL HEATMAP)
+    // =========================================================================
+    const canvas = $('board');
+    const ctx = canvas.getContext('2d');
+    let cellSize = 28;
+
+    function css(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function drawArrow(from, to, color, half, dashed = half) {
+      if (from < 0 || to < 0) return;
+      const W = state.sim.W;
+      const fx = (from % W + 0.5) * cellSize;
+      const fy = (Math.floor(from / W) + 0.5) * cellSize;
+      const tx = (to % W + 0.5) * cellSize;
+      const ty = (Math.floor(to / W) + 0.5) * cellSize;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = half ? 2.5 : 3.2;
+      if (dashed) ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(fx, fy);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const ang = Math.atan2(ty - fy, tx - fx);
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(tx - 8 * Math.cos(ang - 0.55), ty - 8 * Math.sin(ang - 0.55));
+      ctx.lineTo(tx - 8 * Math.cos(ang + 0.55), ty - 8 * Math.sin(ang + 0.55));
+      ctx.closePath();
+      ctx.fill();
+      if (half) {
+        const mx = (fx + tx) / 2, my = (fy + ty) / 2;
+        ctx.fillStyle = '#0b0e14';
+        ctx.beginPath();
+        ctx.arc(mx, my, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#e9d5ff';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('½', mx, my);
+      }
+      ctx.restore();
+    }
+
+    function drawBoard() {
+      if (!state.sim) return;
+      const {W, H, N, frames, knownCities} = state.sim;
+      const f = frames[state.turnIdx];
+      const stageW = Math.max(360, canvas.parentElement.clientWidth - 20);
+      const maxStageH = Math.max(360, Math.min(520, window.innerHeight - 255));
+      cellSize = Math.max(18, Math.min(32, Math.floor(Math.min(stageW / W, maxStageH / H))));
+      const dpr = window.devicePixelRatio || 1;
+      const pxW = W * cellSize, pxH = H * cellSize;
+      if (canvas.width !== Math.round(pxW * dpr) || canvas.height !== Math.round(pxH * dpr)) {
+        canvas.width = Math.round(pxW * dpr);
+        canvas.height = Math.round(pxH * dpr);
+        canvas.style.width = pxW + 'px';
+        canvas.style.height = pxH + 'px';
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const C = {
+        bg: css('--panel2'),
+        land: css('--land'),
+        wall: css('--wall'),
+        fog: css('--fog'),
+        swamp: css('--swamp'),
+        city: css('--city'),
+        blue: css('--blue'),
+        red: css('--red'),
+        amber: css('--amber'),
+        fg: css('--fg'),
+        muted: css('--muted'),
+      };
+
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, pxW, pxH);
+
+      const view = state.view;
+      for (let i = 0; i < N; i++) {
+        const x = (i % W) * cellSize;
+        const y = Math.floor(i / W) * cellSize;
+        let o, u, seen;
+        if (view === 'blue') {
+          seen = f.vis0[i] === 1;
+          o = f.v0Terrain[i];
+          u = f.v0Armies[i];
+        } else if (view === 'red') {
+          seen = f.vis1[i] === 1;
+          o = f.v1Terrain[i];
+          u = f.v1Armies[i];
+        } else {
+          seen = f.owners[i] >= -2;
+          o = f.owners[i];
+          u = f.units[i];
+        }
+
+        const isCity = knownCities.has(i);
+        const isSwamp = f.swamps.has(i);
+        const isGen0 = f.generals[0] === i && (view !== 'red' || seen);
+        const isGen1 = f.generals[1] === i && (view !== 'blue' || seen);
+
+        if (!seen) {
+          ctx.fillStyle = C.fog;
+          ctx.fillRect(x + 0.5, y + 0.5, cellSize - 1, cellSize - 1);
+          if (o === -4 || isCity) {
+            ctx.fillStyle = C.muted;
+            ctx.globalAlpha = 0.25;
+            ctx.fillRect(x + cellSize * 0.24, y + cellSize * 0.24, cellSize * 0.52, cellSize * 0.52);
+            ctx.globalAlpha = 1;
+          }
+        } else {
+          if (o === -2) ctx.fillStyle = C.wall;
+          else if (o === 0) ctx.fillStyle = C.blue;
+          else if (o === 1) ctx.fillStyle = C.red;
+          else if (isCity) ctx.fillStyle = C.city;
+          else if (isSwamp) ctx.fillStyle = C.swamp;
+          else ctx.fillStyle = C.land;
+          ctx.fillRect(x + 0.5, y + 0.5, cellSize - 1, cellSize - 1);
+
+          if (isSwamp && (o === 0 || o === 1)) {
+            ctx.fillStyle = 'rgba(168,85,247,0.35)';
+            ctx.fillRect(x + 0.5, y + 0.5, cellSize - 1, cellSize - 1);
+          }
+          if (isGen0 || isGen1) {
+            ctx.strokeStyle = C.amber;
+            ctx.lineWidth = 2.2;
+            ctx.strokeRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
+          } else if (isCity) {
+            ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(x + 3, y + 3, cellSize - 6, cellSize - 6);
+          }
+        }
+
+        // 16-Channel X-Ray Overlay!
+        if (state.xrayCh >= 0) {
+          const val = f.planes[state.xrayCh * N + i];
+          if (Math.abs(val) > 0.005) {
+            const mag = Math.min(1, Math.abs(val));
+            ctx.fillStyle = val >= 0
+              ? `rgba(34, 197, 94, ${(0.18 + mag * 0.62).toFixed(2)})`
+              : `rgba(239, 68, 68, ${(0.18 + mag * 0.62).toFixed(2)})`;
+            ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
+          }
+        }
+
+        // Glyphs & troop text
+        if (seen) {
+          if (o === -2) {
+            ctx.fillStyle = C.muted;
+            ctx.font = `${Math.round(cellSize * 0.44)}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('▲', x + cellSize / 2, y + cellSize / 2);
+          } else if (u > 0) {
+            ctx.fillStyle = (o === 0 || o === 1 || isCity) ? '#ffffff' : C.fg;
+            ctx.font = `${(isGen0 || isGen1) ? 'bold ' : ''}${Math.max(10, Math.round(cellSize * 0.42))}px ui-monospace, monospace`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(u), x + cellSize / 2, y + cellSize / 2 + (isGen0 || isGen1 ? 3 : 0));
+            if (isGen0 || isGen1) {
+              ctx.fillStyle = C.amber;
+              ctx.font = `${Math.max(8, Math.round(cellSize * 0.32))}px sans-serif`;
+              ctx.fillText('★', x + cellSize / 2, y + 6);
+            }
+          } else if (isSwamp) {
+            ctx.fillStyle = C.muted;
+            ctx.font = '11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('≈', x + cellSize / 2, y + cellSize / 2);
+          }
+        }
+
+        if (state.xrayCh >= 0 && cellSize >= 26) {
+          const val = f.planes[state.xrayCh * N + i];
+          if (Math.abs(val) >= 0.05) {
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '9px ui-monospace, monospace';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(val.toFixed(1), x + cellSize - 2, y + cellSize - 1);
+          }
+        }
+
+        // Selected Tile Highlight
+        if (i === state.selectedTile) {
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(x + 1.5, y + 1.5, cellSize - 3, cellSize - 3);
+        }
+      }
+
+      // Move Arrows
+      if (f.m0 && view !== 'red') drawArrow(f.m0.from, f.m0.to, f.m0.half ? '#c084fc' : '#facc15', f.m0.half);
+      if (f.m1 && view !== 'blue') drawArrow(f.m1.from, f.m1.to, f.m1.half ? '#f472b6' : '#fda4af', f.m1.half);
+      // Teacher Diagnosis Arrow (emerald dashed arrow when V2 diverged)
+      if (state.diagOn && state.diagData && state.turnIdx < state.diagData.perTurn.length && view !== 'red') {
+        const dt = state.diagData.perTurn[state.turnIdx];
+        if (dt && dt[5] === 0 && dt[0] >= 0) {
+          drawArrow(dt[0], dt[1], '#22c55e', Boolean(dt[2]), true);
+        }
+      }
+
+      // Global-channel HUD pill directly on canvas so flat broadcast channels are crystal clear
+      if (state.xrayCh >= 0 && GLOBAL_CHANNELS.has(state.xrayCh)) {
+        const gVal = f.planes[state.xrayCh * N];
+        const label = `${CH_META[state.xrayCh].name} = ${Number.isFinite(gVal) ? gVal.toFixed(3) : '0.000'} (全图常量广播)`;
+        ctx.save();
+        ctx.font = 'bold 12px ui-monospace, monospace';
+        const tw = ctx.measureText(label).width + 18;
+        ctx.fillStyle = 'rgba(11, 14, 20, 0.88)';
+        ctx.strokeStyle = gVal >= 0 ? '#22c55e' : '#ef4444';
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(8, 8, tw, 24);
+        ctx.strokeRect(8, 8, tw, 24);
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, 17, 20);
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // 5. UPDATE INSPECTOR & TREND CHART
+    // =========================================================================
+    function renderTrendSvg() {
+      const {frames} = state.sim;
+      const W = 290, H = 48;
+      const maxA = Math.max(20, ...frames.map(f => Math.max(f.scores[0].total, f.scores[1].total)));
+      const step = Math.max(1, Math.floor(frames.length / 90));
+      const pts = (pi) => {
+        const out = [];
+        for (let i = 0; i < frames.length; i += step) {
+          const x = (i / Math.max(1, frames.length - 1)) * (W - 8) + 4;
+          const y = H - 5 - (frames[i].scores[pi].total / maxA) * (H - 10);
+          out.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        }
+        return out.join(' ');
+      };
+      const px = (state.turnIdx / Math.max(1, frames.length - 1)) * (W - 8) + 4;
+      $('trendSvgWrap').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:48px;display:block;background:var(--panel2);border-radius:8px;border:1px solid var(--border)">
+          <polyline fill="none" stroke="var(--blue)" stroke-width="1.8" points="${pts(0)}"/>
+          <polyline fill="none" stroke="var(--red)" stroke-width="1.8" points="${pts(1)}"/>
+          <line x1="${px.toFixed(1)}" y1="2" x2="${px.toFixed(1)}" y2="${H - 2}" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="3 2"/>
+        </svg>`;
+    }
+
+    function fmtXY(idx) {
+      if (idx < 0 || !state.sim) return 'WAIT';
+      const W = state.sim.W;
+      return `(${(idx % W) + 1},${Math.floor(idx / W) + 1})`;
+    }
+
+    function safeNum(val) {
+      return Number.isFinite(val) ? val.toFixed(2) : '0.00';
+    }
+
+    function channelStatsForFrame(f, N, ch) {
+      const off = ch * N;
+      let mn = Infinity, mx = -Infinity, nz = 0;
+      for (let i = 0; i < N; i++) {
+        const v = f.planes[off + i];
+        if (!Number.isFinite(v)) continue;
+        if (v < mn) mn = v;
+        if (v > mx) mx = v;
+        if (Math.abs(v) > 0.005) nz++;
+      }
+      if (!Number.isFinite(mn)) { mn = 0; mx = 0; }
+      return {mn, mx, nz};
+    }
+
+    function renderXrayInfo() {
+      if (!state.sim) return;
+      const {N, frames} = state.sim;
+      const f = frames[state.turnIdx];
+      renderChGrid();
+      const stEl = $('xrayStats');
+      if (state.xrayCh < 0) {
+        $('xrayDesc').textContent = '绿点 = 当前帧有非零信号；点击任意通道叠画特征热力图！';
+        stEl.style.display = 'none';
+        return;
+      }
+      const meta = CH_META[state.xrayCh];
+      const st = channelStatsForFrame(f, N, state.xrayCh);
+      $('xrayDesc').textContent = `🔍 【${meta.name}】：${meta.desc}（绿=正值，红=负值）`;
+      stEl.style.display = 'block';
+      if (st.nz === 0) {
+        stEl.style.color = 'var(--amber)';
+        stEl.textContent = `⚠️ 本帧该通道全为 0（例如当前视野还没发现敌军/城池或尚未出兵）— 试试拖到中后期，或点带绿点的通道！`;
+      } else {
+        stEl.style.color = 'var(--green)';
+        stEl.textContent = `✅ 本帧有效格：${st.nz} / ${N} 格 · 数值范围 [${st.mn.toFixed(2)}, ${st.mx.toFixed(2)}]`;
+      }
+    }
+
+    function renderTileInspector() {
+      if (!state.sim || state.selectedTile < 0) return;
+      const {W, N, frames, knownCities} = state.sim;
+      const f = frames[state.turnIdx];
+      const t = state.selectedTile;
+      const x = (t % W) + 1, y = Math.floor(t / W) + 1;
+      const o = f.owners[t], u = f.units[t];
+      const oName = o === 0 ? '蓝方' : o === 1 ? '红方' : o === -2 ? '山脉' : o === -1 ? '空地' : '迷雾';
+      const tags = [];
+      if (f.generals[0] === t) tags.push('蓝王');
+      if (f.generals[1] === t) tags.push('红王');
+      if (knownCities.has(t)) tags.push('城池');
+      if (f.swamps.has(t)) tags.push('沼泽');
+      const v = ch => safeNum(f.planes[ch * N + t]);
+      const activeLine = state.xrayCh >= 0
+        ? `<div style="margin-bottom:4px;padding:3px 6px;border-radius:6px;background:var(--panel);border:1px solid var(--primary)">当前透视 <strong>${CH_META[state.xrayCh].name}</strong> = <strong style="color:var(--green)">${v(state.xrayCh)}</strong></div>`
+        : '';
+      $('tileInspector').innerHTML = `
+        <div style="font-weight:700;margin-bottom:4px">📍 格 (${x}, ${y}) · ${oName} · ${u} 兵 ${tags.length ? `[${tags.join('/')}]` : ''}</div>
+        ${activeLine}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;color:var(--muted)">
+          <span>Ch7 兵力对数: <strong style="color:var(--fg)">${v(7)}</strong></span>
+          <span>Ch10 近期足迹: <strong style="color:var(--fg)">${v(10)}</strong></span>
+          <span>Ch11 迷雾记忆: <strong style="color:var(--fg)">${v(11)}</strong></span>
+          <span>Ch12 贝叶斯雷达: <strong style="color:var(--fg)">${v(12)}</strong></span>
+          <span>Ch16 天然隘口: <strong style="color:var(--fg)">${v(16)}</strong></span>
+          <span>Ch17 T50快照: <strong style="color:var(--fg)">${v(17)}</strong></span>
+          <span>Ch13 全局兵差: <strong style="color:var(--fg)">${v(13)}</strong></span>
+        </div>`;
+    }
+
+    function renderDiagPanel() {
+      const box = $('diagPanel');
+      if (!state.diagOn || !state.diagData || state.sim?.kind !== 'v2') {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'flex';
+      const d = state.diagData;
+      const cur = state.turnIdx < d.perTurn.length ? d.perTurn[state.turnIdx] : null;
+      let curLine = '本帧终局。';
+      if (cur) {
+        const [tFrom, tTo, tHalf, rIdx, sev, same] = cur;
+        const tReason = rIdx >= 0 ? d.reasons[rIdx] : 'WAIT';
+        if (same) {
+          curLine = `✅ <strong>本帧与老北辰完全一致</strong>（${tReason}）`;
+        } else {
+          const mvTxt = tFrom < 0 ? 'WAIT' : `${fmtXY(tFrom)} → ${fmtXY(tTo)}${tHalf ? '½' : ''}`;
+          const sevTag = sev >= 3 ? '🔥致命分歧' : sev === 2 ? '⚠️关键分歧' : '小分歧';
+          curLine = `${sevTag} · 绿虚线为老北辰建议：<strong>${mvTxt}</strong> [${tReason}]`;
+        }
+      }
+      const pills = d.mistakes.slice(0, 8).map(m =>
+        `<button class="pill" data-diag-jump="${m.idx}" style="font-size:11px;border-color:${m.sev >= 3 ? 'var(--red)' : 'var(--amber)'}">T${m.turn} 漏[${m.reason}]</button>`
+      ).join('');
+      box.innerHTML = `
+        <div class="between">
+          <strong style="color:var(--green)">🩺 DAgger 错题诊断</strong>
+          <span class="mono">一致率 ${d.agreeRate}% · 关键漏招 ${d.criticalCount} 步</span>
+        </div>
+        <div>${curLine}</div>
+        ${pills ? `<div class="pills" style="margin-top:2px">${pills}</div>` : '<div class="muted">本局无重大战术漏招。</div>'}`;
+      box.querySelectorAll('[data-diag-jump]').forEach(b => {
+        b.addEventListener('click', () => {
+          stopPlay();
+          state.turnIdx = Number(b.dataset.diagJump);
+          renderFrameUI();
+        });
+      });
+    }
+
+    function renderFrameUI() {
+      if (!state.sim) return;
+      const {frames, reasons, kind, data} = state.sim;
+      const f = frames[state.turnIdx];
+      drawBoard();
+      renderTrendSvg();
+      renderXrayInfo();
+      renderTileInspector();
+      renderDiagPanel();
+
+      $('turnCounter').textContent = `Turn ${f.turn} / ${frames.length}`;
+      $('turnSlider').value = state.turnIdx;
+      const rem = 50 - (f.turn % 50 || 50);
+      $('cycleBadge').textContent = rem === 0 ? '⚡ 本步全图+1!' : `距全图+1: ${rem}步`;
+
+      const bA = f.scores[0].total, bT = f.scores[0].tiles;
+      const rA = f.scores[1].total, rT = f.scores[1].tiles;
+      const tot = Math.max(1, bA + rA);
+      $('blueStats').textContent = `${bA} 兵 · ${bT} 格`;
+      $('redStats').textContent = `${rA} 兵 · ${rT} 格`;
+      $('blueBar').style.width = `${(bA / tot * 100).toFixed(1)}%`;
+      $('redBar').style.width = `${(rA / tot * 100).toFixed(1)}%`;
+      const diff = bA - rA;
+      $('leadBadge').textContent = diff > 0 ? `蓝领先 +${diff} 兵` : diff < 0 ? `红领先 +${-diff} 兵` : '兵力持平';
+
+      const r = f.row;
+      if (!r) {
+        const winTxt = data.winner === 0 ? '🏆 蓝方斩杀获胜' : data.winner === 1 ? '🔴 红方斩杀获胜' : '🟡 达到回合上限平局';
+        $('blueMetaBadge').textContent = '终局';
+        $('blueMoveBox').textContent = winTxt;
+        $('blueDetailBox').innerHTML = '';
+        $('redReasonBadge').textContent = '终局';
+        $('redMoveBox').textContent = winTxt;
+        return;
+      }
+
+      if (kind === 'v2') {
+        // r = [nmFrom, nmTo, nmHalf, omFrom, omTo, omHalf, rIdx, t0Txt, t0P, t1Txt, t1P, t2Txt, t2P, ent]
+        $('blueBrainTitle').textContent = '🔵 V4 神经网络实时决策';
+        $('blueMetaBadge').textContent = `策略熵 ${Number(r[13]).toFixed(2)}`;
+        $('blueMoveBox').textContent = r[0] < 0
+          ? 'WAIT（按兵不动）'
+          : `${fmtXY(r[0])} → ${fmtXY(r[1])}${r[2] ? '  【½ 对半分兵】' : '  (全军出击)'}`;
+        const top3 = [[r[7], r[8]], [r[9], r[10]], [r[11], r[12]]].filter(x => x[0]);
+        $('blueDetailBox').innerHTML = top3.map((x, idx) => {
+          const pct = (x[1] * 100).toFixed(1);
+          return `<div class="mono" style="font-size:11px">
+            <div class="between"><span>#${idx + 1} ${x[0]}</span><span>${pct}%</span></div>
+            <div class="bar-bg" style="height:5px;margin-top:2px"><div class="bar-fill" style="width:${pct}%;background:${idx === 0 ? 'var(--blue)' : 'var(--muted)'}"></div></div>
+          </div>`;
+        }).join('');
+        const redReason = r[6] >= 0 ? reasons[r[6]] : '按兵不动';
+        $('redReasonBadge').textContent = redReason;
+        $('redMoveBox').textContent = r[3] < 0 ? 'WAIT（按兵不动）' : `${fmtXY(r[3])} → ${fmtXY(r[4])}${r[5] ? ' (½分兵)' : ''}`;
+      } else {
+        // teacher: [m0From, m0To, m0Half, m1From, m1To, m1Half, r0Idx, r1Idx, bucketW]
+        const blueReason = r[6] >= 0 ? reasons[r[6]] : 'WAIT';
+        const redReason = r[7] >= 0 ? reasons[r[7]] : 'WAIT';
+        const bw = r[8];
+        $('blueBrainTitle').textContent = '🔵 教师老北辰标准示范';
+        $('blueMetaBadge').textContent = `训练权重 ×${bw}`;
+        $('blueMoveBox').textContent = r[0] < 0
+          ? `[${blueReason}] WAIT（按兵不动）`
+          : `[${blueReason}] ${fmtXY(r[0])} → ${fmtXY(r[1])}${r[2] ? ' 【½ 对半分兵】' : ''}`;
+        $('blueDetailBox').innerHTML = `<div class="muted">本步进入监督学习训练集时的损失加权倍率：<strong class="mono" style="color:var(--fg)">×${bw}</strong>${bw >= 2 ? '（关键战术/分兵，重点强化！）' : bw < 1 ? '（WAIT 轻降权防坍缩）' : '（常规步）'}</div>`;
+        $('redReasonBadge').textContent = redReason || '规则动作';
+        $('redMoveBox').textContent = r[3] < 0 ? 'WAIT（按兵不动）' : `${fmtXY(r[3])} → ${fmtXY(r[4])}${r[5] ? ' (½分兵)' : ''}`;
+      }
+    }
+
+    function renderBookmarksAndMarkers() {
+      const {frames, events} = state.sim;
+      const total = Math.max(1, frames.length - 1);
+      $('turnSlider').max = total;
+      // Deduplicated timeline dots (prevent dense overlap)
+      const dotEvents = [];
+      let lastPct = -99;
+      for (const ev of events) {
+        const pct = ev.idx / total * 100;
+        if (pct - lastPct >= 1.8 || ev.kind === 'kill' || ev.kind === 'spot') {
+          dotEvents.push({...ev, pct});
+          lastPct = pct;
+        }
+      }
+      $('markerTrack').innerHTML = dotEvents.map(ev =>
+        `<span class="marker-dot" style="left:${ev.pct.toFixed(2)}%;background:${ev.color}" title="${ev.label}" data-jump="${ev.idx}"></span>`
+      ).join('');
+      // Deduplicated clean jump pills (max 8)
+      const picked = [];
+      const seenKind = {};
+      for (const ev of events) {
+        seenKind[ev.kind] = (seenKind[ev.kind] || 0) + 1;
+        if (ev.kind === 'half' && seenKind.half > 3) continue;
+        if (ev.kind === 'rev' && seenKind.rev > 2) continue;
+        picked.push(ev);
+        if (picked.length >= 8) break;
+      }
+      $('bookmarkRow').innerHTML = picked.map(ev =>
+        `<button class="pill" data-jump="${ev.idx}" style="border-color:${ev.color}">${ev.label}</button>`
+      ).join('');
+      document.querySelectorAll('[data-jump]').forEach(el => {
+        el.addEventListener('click', () => {
+          stopPlay();
+          state.turnIdx = Number(el.dataset.jump);
+          renderFrameUI();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. LOAD REPLAY FROM SERVER
+    // =========================================================================
+    async function loadReplayData(data, key) {
+      stopPlay();
+      state.activeKey = key;
+      state.replay = data;
+      state.sim = reconstructMatch(data);
+      state.turnIdx = 0;
+      state.selectedTile = -1;
+      state.diagData = null;
+      const isSavedV2 = key.startsWith('v2:');
+      $('diagToggleBtn').style.display = isSavedV2 ? 'inline-block' : 'none';
+      if (!isSavedV2) {
+        state.diagOn = false;
+        $('diagToggleBtn').dataset.active = 'false';
+      } else if (state.diagOn) {
+        fetchDiagnosis(data.seed);
+      }
+
+      $('matchTitle').textContent = data.title;
+      const badge = $('matchResultBadge');
+      if (data.winner === 0) { badge.className = 'badge win'; badge.textContent = '🟢 蓝胜'; }
+      else if (data.winner === 1) { badge.className = 'badge loss'; badge.textContent = '🔴 红胜'; }
+      else { badge.className = 'badge tie'; badge.textContent = '🟡 平局'; }
+      const arenaBadge = $('matchArenaBadge');
+      const isOfficial = data.arena === 'official';
+      arenaBadge.className = isOfficial ? 'badge official' : 'badge legacy';
+      arenaBadge.textContent = isOfficial ? '🏛️ 官方1v1图' : '🧪 旧版图';
+      $('matchMeta').textContent = `Seed #${data.seed} · ${data.width}×${data.height} · ${data.swap ? '换边后手' : '常规先手'} · ${data.swampCount ? `☠️ 沼泽 ${data.swampCount} 格` : '🌿 无沼泽'} · 共 ${data.turns} 步`;
+      $('blueLabel').textContent = data.blueLabel;
+      $('redLabel').textContent = data.redLabel;
+      $('tileInspector').textContent = '💡 点击棋盘上任意一格，查看该格真实坐标、兵力与全部关键通道数值。';
+
+      renderBookmarksAndMarkers();
+      renderFrameUI();
+      renderMatchList();
+      showToast('');
+    }
+
+    async function fetchAndLoad(kind, seed) {
+      showToast(`正在加载 ${kind === 'v2' ? 'V4实战' : '训练样本'} Seed #${seed}...`);
+      try {
+        const res = await fetch(`/api/replay?kind=${encodeURIComponent(kind)}&seed=${seed}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || '加载失败');
+        await loadReplayData(data, `${kind}:${seed}`);
+      } catch (err) {
+        showToast('加载失败: ' + err.message);
+      }
+    }
+
+    // =========================================================================
+    // 7. SAMPLE LIST BROWSER & FILTERS
+    // =========================================================================
+    function getFilteredList() {
+      const list = state.src === 'v2' ? state.v2Games : (state.teacherGames || []);
+      const q = state.search.trim();
+      return list.filter(g => {
+        if (q && !String(g.seed).includes(q) && !(g.opp && g.opp.includes(q))) return false;
+        const f = state.filter;
+        if (f === 'win') return g.winner === 0;
+        if (f === 'tie') return g.winner === null;
+        if (f === 'loss') return g.winner === 1;
+        if (f === 'half') return (g.half || 0) > 0;
+        if (f === 'noswamp') return g.swamps === 0;
+        if (f === 'swamp') return g.swamps > 0;
+        if (f === 'challenger' || f === 'expand' || f === 'rush') return g.opp === f;
+        if (f === 'hiw') return (g.hiW || 0) >= 20;
+        return true;
+      });
+    }
+
+    function renderFilters() {
+      const pills = state.src === 'v2' ? [
+        ['all', '全部'], ['win', '🟢胜'], ['tie', '🟡平'], ['loss', '🔴负'],
+        ['half', '½分兵'], ['noswamp', '无沼泽'], ['swamp', '含沼泽'],
+      ] : [
+        ['all', '全部256'], ['challenger', 'vs挑战者'], ['expand', 'vs扩地'], ['rush', 'vs速攻'],
+        ['half', '½分兵'], ['win', '🟢教师胜'], ['loss', '🔴教师负'],
+      ];
+      $('filterPills').innerHTML = pills.map(([k, lbl]) =>
+        `<button class="pill" data-f="${k}" data-active="${state.filter === k}">${lbl}</button>`
+      ).join('');
+      $('filterPills').querySelectorAll('.pill').forEach(b => {
+        b.addEventListener('click', () => {
+          state.filter = b.dataset.f;
+          renderFilters();
+          renderMatchList();
+        });
+      });
+    }
+
+    function renderMatchList() {
+      if (state.src === 'live') return;
+      const rows = getFilteredList();
+      const total = state.src === 'v2' ? state.v2Games.length : (state.teacherGames?.length || 0);
+      $('listSummary').textContent = `显示 ${rows.length} / ${total} 局 · 点击任意一局立刻回放`;
+      const prefix = state.src;
+      $('matchList').innerHTML = rows.map(g => {
+        const key = `${prefix}:${g.seed}`;
+        const sel = state.activeKey === key;
+        const wCls = g.winner === 0 ? 'win' : g.winner === 1 ? 'loss' : 'tie';
+        const wTxt = g.winner === 0 ? '蓝胜' : g.winner === 1 ? '红胜' : '平局';
+        return `<button class="match-item" data-seed="${g.seed}" data-selected="${sel}">
+          <div class="between">
+            <span class="mono" style="font-weight:700">#${g.seed} <span class="muted">${g.w}×${g.h}</span></span>
+            <div class="row" style="gap:4px">
+              ${g.half > 0 ? `<span class="badge half">½×${g.half}</span>` : ''}
+              ${g.swamps > 0 ? `<span class="badge" title="含沼泽">☠</span>` : ''}
+              <span class="badge ${wCls}">${wTxt} ${g.turns}t</span>
+            </div>
+          </div>
+          <div class="between muted mono" style="margin-top:3px">
+            <span>${g.opp ? `vs ${g.opp}` : (g.swap ? '换边后手' : '常规先手')}</span>
+            <span>蓝 ${g.bA}/${g.bT} · 红 ${g.rA}/${g.rT}</span>
+          </div>
+        </button>`;
+      }).join('');
+      $('matchList').querySelectorAll('.match-item').forEach(btn => {
+        btn.addEventListener('click', () => fetchAndLoad(state.src, Number(btn.dataset.seed)));
+      });
+    }
+
+    function stepMatch(delta) {
+      const rows = getFilteredList();
+      if (!rows.length) return;
+      const curSeed = Number(state.activeKey.split(':')[1]);
+      let idx = rows.findIndex(r => r.seed === curSeed);
+      idx = idx < 0 ? 0 : (idx + delta + rows.length) % rows.length;
+      fetchAndLoad(state.src, rows[idx].seed);
+    }
+
+    // =========================================================================
+    // 8. PLAYBACK & CONTROLS
+    // =========================================================================
+    function stopPlay() {
+      if (state.timer) { clearInterval(state.timer); state.timer = null; }
+      state.playing = false;
+      $('btnPlay').textContent = '▶ 播放';
+    }
+    function togglePlay() {
+      if (!state.sim) return;
+      if (state.playing) { stopPlay(); return; }
+      if (state.turnIdx >= state.sim.frames.length - 1) state.turnIdx = 0;
+      state.playing = true;
+      $('btnPlay').textContent = '⏸ 暂停';
+      const ms = Number($('speedSel').value);
+      state.timer = setInterval(() => {
+        if (state.turnIdx < state.sim.frames.length - 1) {
+          state.turnIdx++;
+          renderFrameUI();
+        } else {
+          stopPlay();
+        }
+      }, ms);
+    }
+
+    $('btnPlay').addEventListener('click', togglePlay);
+    $('btnFirst').addEventListener('click', () => { stopPlay(); state.turnIdx = 0; renderFrameUI(); });
+    $('btnLast').addEventListener('click', () => { stopPlay(); if (state.sim) { state.turnIdx = state.sim.frames.length - 1; renderFrameUI(); } });
+    $('btnPrev').addEventListener('click', () => { stopPlay(); state.turnIdx = Math.max(0, state.turnIdx - 1); renderFrameUI(); });
+    $('btnNext').addEventListener('click', () => { stopPlay(); if (state.sim) { state.turnIdx = Math.min(state.sim.frames.length - 1, state.turnIdx + 1); renderFrameUI(); } });
+    $('turnSlider').addEventListener('input', e => { stopPlay(); state.turnIdx = Number(e.target.value); renderFrameUI(); });
+    $('speedSel').addEventListener('change', () => { if (state.playing) { stopPlay(); togglePlay(); } });
+    $('prevGameBtn').addEventListener('click', () => stepMatch(-1));
+    $('nextGameBtn').addEventListener('click', () => stepMatch(1));
+    $('seedSearch').addEventListener('input', e => { state.search = e.target.value; renderMatchList(); });
+
+    // View mode switch
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        document.querySelectorAll('[data-view]').forEach(b => b.dataset.active = String(b.dataset.view === state.view));
+        drawBoard();
+      });
+    });
+
+    // Source tabs
+    document.querySelectorAll('[data-src]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        state.src = btn.dataset.src;
+        state.filter = 'all';
+        document.querySelectorAll('[data-src]').forEach(b => b.dataset.active = String(b.dataset.src === state.src));
+        $('browserPanel').style.display = state.src === 'live' ? 'none' : 'flex';
+        $('livePanel').style.display = state.src === 'live' ? 'flex' : 'none';
+        if (state.src === 'teacher' && !state.teacherGames) {
+          $('listSummary').textContent = '首次生成 256 局教学样本目录（约 1~2 秒）...';
+          const res = await fetch('/api/teacher-index');
+          const d = await res.json();
+          state.teacherGames = d.games || [];
+        }
+        renderFilters();
+        renderMatchList();
+      });
+    });
+
+    // Live Runner
+    $('randSeedBtn').addEventListener('click', () => {
+      $('liveSeed').value = Math.floor(2000 + Math.random() * 90000);
+    });
+    function renderLiveHistory() {
+      if (!state.liveHistory.length) return;
+      $('liveHistory').innerHTML = state.liveHistory.map((item, idx) => {
+        const wCls = item.winner === 0 ? 'win' : item.winner === 1 ? 'loss' : 'tie';
+        const wTxt = item.winner === 0 ? '蓝胜' : item.winner === 1 ? '红胜' : '平局';
+        const aCls = item.arena === 'official' ? 'official' : 'legacy';
+        const aTxt = item.arena === 'official' ? '🏛️ 官方1v1图' : '🧪 旧版图';
+        return `<button class="match-item" data-lidx="${idx}">
+          <div class="between"><strong class="mono">#${item.seed} (${item.width}×${item.height})</strong><div class="row" style="gap:4px"><span class="badge ${aCls}">${aTxt}</span><span class="badge ${wCls}">${wTxt} ${item.turns}t</span></div></div>
+          <div class="muted">${item.title}</div>
+        </button>`;
+      }).join('');
+      $('liveHistory').querySelectorAll('[data-lidx]').forEach(b => {
+        b.addEventListener('click', () => {
+          const item = state.liveHistory[Number(b.dataset.lidx)];
+          loadReplayData(item, `live:${item.seed}:${b.dataset.lidx}`);
+        });
+      });
+    }
+    $('runLiveBtn').addEventListener('click', async () => {
+      const seed = Number($('liveSeed').value) || 2026;
+      const mode = $('liveMode').value;
+      const arena = $('liveArena').value;
+      const swap = $('liveSwap').value;
+      const cap = $('liveCap').value;
+      $('runLiveBtn').disabled = true;
+      $('liveStatus').textContent = '⏳ 正在调用模型现场对弈中...';
+      showToast(`⚡ 正在现场运行 Seed #${seed}...`);
+      try {
+        const t0 = performance.now();
+        const res = await fetch(`/api/live?seed=${seed}&mode=${encodeURIComponent(mode)}&arena=${encodeURIComponent(arena)}&swap=${swap}&cap=${cap}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || '运行失败');
+        const sec = ((performance.now() - t0) / 1000).toFixed(2);
+        $('liveStatus').textContent = `✅ 完成！用时 ${sec}s，共 ${data.turns} 步`;
+        state.liveHistory.unshift(data);
+        if (state.liveHistory.length > 12) state.liveHistory.pop();
+        renderLiveHistory();
+        await loadReplayData(data, `live:${seed}:0`);
+      } catch (err) {
+        $('liveStatus').textContent = '❌ 失败: ' + err.message;
+        showToast('');
+      } finally {
+        $('runLiveBtn').disabled = false;
+      }
+    });
+
+    async function fetchDiagnosis(seed) {
+      try {
+        const res = await fetch(`/api/diagnose?seed=${seed}`);
+        if (!res.ok) return;
+        state.diagData = await res.json();
+        drawBoard();
+        renderDiagPanel();
+      } catch {}
+    }
+
+    $('diagToggleBtn').addEventListener('click', async () => {
+      state.diagOn = !state.diagOn;
+      $('diagToggleBtn').dataset.active = String(state.diagOn);
+      if (state.diagOn && !state.diagData && state.replay) {
+        await fetchDiagnosis(state.replay.seed);
+      } else {
+        drawBoard();
+        renderDiagPanel();
+      }
+    });
+
+    // 16-Channel X-Ray buttons (with live green active dot per channel on current frame!)
+    function renderChGrid() {
+      const f = state.sim ? state.sim.frames[state.turnIdx] : null;
+      const N = state.sim ? state.sim.N : 0;
+      $('chGrid').innerHTML = CH_META.map(c => {
+        const hasSignal = f ? channelStatsForFrame(f, N, c.i).nz > 0 : false;
+        const dimCls = f && !hasSignal && state.xrayCh !== c.i ? 'dimmed' : '';
+        return `<button class="ch-btn ${dimCls}" data-ch="${c.i}" data-active="${state.xrayCh === c.i}" title="${c.desc}">
+          <span style="overflow:hidden;text-overflow:ellipsis">${c.name}</span>
+          <span class="ch-dot ${hasSignal ? 'on' : ''}"></span>
+        </button>`;
+      }).join('');
+      $('chGrid').querySelectorAll('.ch-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const ch = Number(b.dataset.ch);
+          state.xrayCh = state.xrayCh === ch ? -1 : ch;
+          renderXrayInfo();
+          renderTileInspector();
+          drawBoard();
+        });
+      });
+    }
+    $('clearXrayBtn').addEventListener('click', () => {
+      state.xrayCh = -1;
+      renderXrayInfo();
+      renderTileInspector();
+      drawBoard();
+    });
+
+    // Click tile on Canvas
+    canvas.addEventListener('click', e => {
+      if (!state.sim) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.floor((e.clientX - rect.left) * (state.sim.W / rect.width));
+      const y = Math.floor((e.clientY - rect.top) * (state.sim.H / rect.height));
+      if (x >= 0 && x < state.sim.W && y >= 0 && y < state.sim.H) {
+        state.selectedTile = y * state.sim.W + x;
+        drawBoard();
+        renderTileInspector();
+      }
+    });
+
+    // Theme toggle
+    $('themeToggle').addEventListener('click', () => {
+      const isLight = document.documentElement.classList.toggle('light');
+      $('themeToggle').textContent = isLight ? '☀️' : '🌙';
+      drawBoard();
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', e => {
+      if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+      else if (e.code === 'ArrowRight') {
+        e.preventDefault(); stopPlay();
+        if (state.sim) { state.turnIdx = Math.min(state.sim.frames.length - 1, state.turnIdx + (e.shiftKey ? 10 : 1)); renderFrameUI(); }
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault(); stopPlay();
+        state.turnIdx = Math.max(0, state.turnIdx - (e.shiftKey ? 10 : 1)); renderFrameUI();
+      } else if (e.key === '1' || e.key === '2' || e.key === '3') {
+        const modes = ['god', 'blue', 'red'];
+        state.view = modes[Number(e.key) - 1];
+        document.querySelectorAll('[data-view]').forEach(b => b.dataset.active = String(b.dataset.view === state.view));
+        drawBoard();
+      }
+    });
+    window.addEventListener('resize', drawBoard);
+
+    // =========================================================================
+    // 9. BOOTSTRAP
+    // =========================================================================
+    renderChGrid();
+    renderFilters();
+    (async () => {
+      showToast('正在加载 V4 实战目录...');
+      const res = await fetch('/api/catalog');
+      const cat = await res.json();
+      state.v2Games = cat.v2Games || [];
+      renderMatchList();
+      if (state.v2Games.length) {
+        // Default open V4's fastest win (#2155, 138t) or first winning game
+        const pref = state.v2Games.find(g => g.seed === 2155 && g.winner === 0)
+          || state.v2Games.find(g => g.seed === 2050 && g.winner === 0)
+          || state.v2Games.find(g => g.winner === 0)
+          || state.v2Games[0];
+        await fetchAndLoad('v2', pref.seed);
+      } else {
+        showToast('未找到 V4 样本，请切换到「训练样本」或「现场开打」');
+      }
+    })();
+  </script>
+</body>
+</html>
