@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>⚔️ 亲自对战 V4 · Generals.io 1v1 实战台</title>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --panel: #121a24;
+      --panel2: #182230;
+      --border: #263447;
+      --fg: #e7eef8;
+      --muted: #8ea1b8;
+      --blue: #2f81f7;
+      --blue-soft: rgba(47, 129, 247, 0.22);
+      --red: #f85149;
+      --red-soft: rgba(248, 81, 73, 0.22);
+      --green: #3fb950;
+      --amber: #e3b341;
+      --cyan: #58d5f7;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      overflow: hidden; user-select: none;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      height: 100vh;
+      gap: 12px;
+      padding: 12px;
+    }
+    .stage-wrap {
+      display: flex; flex-direction: column; gap: 10px;
+      min-width: 0; min-height: 0;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .badge {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: var(--blue-soft); color: #79c0ff; border: 1px solid rgba(121,192,255,0.3);
+    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, select, input {
+      background: var(--panel2); color: var(--fg);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; font-family: inherit;
+    }
+    button { cursor: pointer; font-weight: 600; transition: background 0.12s, border-color 0.12s; }
+    button:hover { background: #213044; border-color: #3d526e; }
+    button.primary { background: var(--blue); border-color: #58a6ff; color: #fff; }
+    button.primary:hover { background: #3b8bff; }
+    button.active { background: rgba(63, 185, 80, 0.22); border-color: var(--green); color: #7ee787; }
+    a.nav-btn {
+      text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 600;
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel2);
+    }
+    a.nav-btn:hover { color: var(--fg); border-color: #3d526e; }
+    .canvas-box {
+      position: relative; flex: 1; min-height: 0;
+      background: #0d131c; border: 1px solid var(--border); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    canvas#board { display: block; cursor: pointer; outline: none; }
+    .banner {
+      position: absolute; inset: 0; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(8, 12, 18, 0.72); backdrop-filter: blur(4px);
+    }
+    .banner.show { display: flex; }
+    .banner-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px 32px; text-align: center; max-width: 380px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .banner-card h2 { margin: 0 0 8px; font-size: 24px; }
+    .banner-card p { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .side {
+      display: flex; flex-direction: column; gap: 10px;
+      min-height: 0; overflow-y: auto;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h3 { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .score-grid {
+      display: grid; grid-template-columns: 1fr 64px 56px; gap: 6px;
+      align-items: center; font-size: 13px;
+    }
+    .score-head { color: var(--muted); font-size: 11px; }
+    .score-row {
+      padding: 7px 8px; border-radius: 8px; display: contents;
+    }
+    .pill-blue { color: #79c0ff; font-weight: 700; }
+    .pill-red { color: #ff7b72; font-weight: 700; }
+    .bar-bg { height: 7px; background: #1c2736; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; transition: width 0.15s; }
+    .kv-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .kv-row strong { color: var(--fg); }
+    .keys {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; color: var(--muted);
+    }
+    .keys div { display: flex; align-items: center; gap: 6px; }
+    kbd {
+      display: inline-block; padding: 2px 6px; font-size: 11px; font-weight: 700;
+      color: var(--fg); background: #1e2a3a; border: 1px solid #35475e; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .status-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px;
+      background: var(--green);
+    }
+    .status-dot.paused { background: var(--amber); }
+    .status-dot.over { background: var(--red); }
+    .row { display: flex; gap: 6px; align-items: center; }
+    .row > * { flex: 1; }
+    .small { font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .replay-bar {
+      display: none; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: var(--panel); border: 1px solid #305582; border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .replay-bar.show { display: flex; }
+    .replay-bar input[type="range"] { flex: 1; min-width: 140px; padding: 0; accent-color: var(--cyan); }
+    .hist-list { display: flex; flex-direction: column; gap: 5px; max-height: 180px; overflow-y: auto; }
+    .hist-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 6px 8px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--border);
+      font-size: 11px; cursor: pointer; text-align: left; width: 100%;
+    }
+    .hist-item:hover { border-color: var(--blue); background: #1d2b3e; }
+    .win-tag { color: #7ee787; font-weight: 700; }
+    .lose-tag { color: #ff7b72; font-weight: 700; }
+    .prog-tag { color: #e3b341; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="stage-wrap">
+      <div class="topbar">
+        <div class="brand">
+          <span>⚔️ 亲自对战 V4</span>
+          <span class="badge mono" id="mapInfo">官方 1v1</span>
+          <a class="nav-btn" href="/">← 回放工作台</a>
+        </div>
+        <div class="controls">
+          <select id="oppSelect" title="选择对手">
+            <option value="v4" selected>🤖 对手: V4 (75★Pro 神经网络)</option>
+            <option value="legacy">📜 对手: 老北辰 (strategy.mjs)</option>
+          </select>
+          <select id="speedSelect" title="对局速度">
+            <option value="500" selected>1× 官方速度 (2步/秒)</option>
+            <option value="333">1.5× 稍快</option>
+            <option value="250">2× 极速</option>
+            <option value="800">0.6× 慢速</option>
+            <option value="0">⏸ 回合制单步</option>
+          </select>
+          <input id="seedInput" class="mono" type="number" min="1" max="999999" placeholder="随机Seed" style="width:94px" title="留空随机种子" />
+          <label class="small" style="display:flex;align-items:center;gap:4px;cursor:pointer">
+            <input id="swapChk" type="checkbox" style="width:auto;margin:0" /> 换边后手
+          </label>
+          <button id="newGameBtn" class="primary">🎮 新开一局</button>
+          <button id="pauseBtn">⏸ 暂停</button>
+          <button id="stepBtn" title="暂停时走一步">单步</button>
+          <button id="replayCurBtn" title="随时回放当前对局">🎬 回放本局</button>
+        </div>
+      </div>
+
+      <div class="canvas-box" id="canvasBox">
+        <canvas id="board" tabindex="0"></canvas>
+        <div class="banner" id="endBanner">
+          <div class="banner-card">
+            <h2 id="endTitle">对局结束</h2>
+            <p id="endDesc"></p>
+            <div class="row" style="justify-content:center">
+              <button id="bannerReplayBtn" class="primary">🎬 回放复盘</button>
+              <button id="bannerNewBtn">🔥 再来一局</button>
+              <button id="bannerCloseBtn">看终局</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="replay-bar" id="replayBar">
+        <span class="badge mono" style="background:rgba(88,213,247,0.18);color:#58d5f7;border-color:rgba(88,213,247,0.4)">🎬 回放中</span>
+        <button id="rpStart" title="跳到开头">⏮</button>
+        <button id="rpPrev" title="上一步 (←)">◀</button>
+        <button id="rpPlay" class="primary">▶ 播放</button>
+        <button id="rpNext" title="下一步 (→)">▶</button>
+        <button id="rpEnd" title="跳到结尾">⏭</button>
+        <input id="rpSlider" type="range" min="0" max="0" value="0" />
+        <select id="rpSpeed">
+          <option value="500">2 步/秒</option>
+          <option value="250">4 步/秒</option>
+          <option value="125" selected>8 步/秒</option>
+          <option value="60">16 步/秒</option>
+        </select>
+        <select id="rpView">
+          <option value="god" selected>👁️ 上帝全图</option>
+          <option value="v0">🔵 我的迷雾</option>
+          <option value="v1">🔴 V4 迷雾</option>
+        </select>
+        <button id="rpExit">✕ 退出回放</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <h3>
+          <span><span class="status-dot" id="statusDot"></span><span id="statusText">准备中...</span></span>
+          <span class="mono" id="turnDisplay">T0</span>
+        </h3>
+        <div class="score-grid mono">
+          <span class="score-head">参战方</span>
+          <span class="score-head" style="text-align:right">总兵力</span>
+          <span class="score-head" style="text-align:right">领地</span>
+
+          <span class="pill-blue">🔵 你 (蓝方)</span>
+          <strong id="myArmy" style="text-align:right">-</strong>
+          <strong id="myTiles" style="text-align:right">-</strong>
+
+          <span class="pill-red" id="oppLabel">🔴 V4 (红方)</span>
+          <strong id="oppArmy" style="text-align:right">-</strong>
+          <strong id="oppTiles" style="text-align:right">-</strong>
+        </div>
+        <div class="bar-bg">
+          <div id="armyBar" class="bar-fill" style="width:50%;background:var(--blue)"></div>
+        </div>
+        <div class="kv-row">
+          <span>距全图领地 +1</span>
+          <strong class="mono" id="cycleCountdown">-</strong>
+        </div>
+        <div class="kv-row">
+          <span>待执行指令队列</span>
+          <strong class="mono" id="queueCount">0 步</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>
+          <span>🧠 实战透视（可选）</span>
+          <button id="godToggle" style="padding:3px 8px;font-size:11px">👁️ 上帝视角: 关</button>
+        </h3>
+        <div class="kv-row">
+          <span>V4 价值头评估（红方视角）</span>
+          <strong class="mono" id="botValText">对局中隐藏</strong>
+        </div>
+        <div class="row">
+          <button id="halfToggle">½ 半兵模式: 关 (Z)</button>
+          <button id="clearQBtn">清空队列 (Q)</button>
+        </div>
+        <div class="small">
+          正常对局默认开启真实战争迷雾（山脉与未知城池在迷雾下以暗色轮廓显示，与官方一致）。结束自动揭开全图。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⌨️ Generals.io 原生键位</h3>
+        <div class="keys">
+          <div><kbd>W A S D</kbd> 连续排队列</div>
+          <div><kbd>↑ ↓ ← →</kbd> 连续排队列</div>
+          <div><kbd>单击己格</kbd> 选中 / 切半兵</div>
+          <div><kbd>Z</kbd> / <kbd>F</kbd> 切换 50% 半兵</div>
+          <div><kbd>Q</kbd> 清空全部队列</div>
+          <div><kbd>E</kbd> 撤销最后一步</div>
+          <div><kbd>G</kbd> 瞬间定位主将</div>
+          <div><kbd>Space</kbd> 取消聚焦选中</div>
+          <div><kbd>P</kbd> 暂停 / 继续</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>
+          <span>📜 历史对战录像</span>
+          <button id="refreshHistBtn" style="padding:2px 7px;font-size:11px">刷新</button>
+        </h3>
+        <div class="hist-list" id="histList">
+          <div class="small">暂无录像，打完或点「回放本局」会自动保存</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📋 操作提示</h3>
+        <div class="small">
+          1. 选中主将后，直接连按 <kbd>D D W W</kbd> 就能像官网一样预排路径（青色箭头），每 tick 自动走一步。<br>
+          2. 对同一己方格连点两下（或按 <kbd>Z</kbd>）会出现 <b>50%</b> 标记，下一步将派出一半兵力。<br>
+          3. 觉得 1× 节奏太快可切 <b>0.6×</b> 或 <b>回合制单步</b>，细品 V4 的开局和绕后思路。
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('board');
+    const ctx = canvas.getContext('2d');
+    const canvasBox = document.getElementById('canvasBox');
+
+    const oppSelect = document.getElementById('oppSelect');
+    const speedSelect = document.getElementById('speedSelect');
+    const seedInput = document.getElementById('seedInput');
+    const swapChk = document.getElementById('swapChk');
+    const newGameBtn = document.getElementById('newGameBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const stepBtn = document.getElementById('stepBtn');
+    const godToggle = document.getElementById('godToggle');
+    const halfToggle = document.getElementById('halfToggle');
+    const clearQBtn = document.getElementById('clearQBtn');
+    const endBanner = document.getElementById('endBanner');
+    const endTitle = document.getElementById('endTitle');
+    const endDesc = document.getElementById('endDesc');
+    const bannerNewBtn = document.getElementById('bannerNewBtn');
+    const bannerCloseBtn = document.getElementById('bannerCloseBtn');
+    const bannerReplayBtn = document.getElementById('bannerReplayBtn');
+    const replayCurBtn = document.getElementById('replayCurBtn');
+    const replayBar = document.getElementById('replayBar');
+    const rpStart = document.getElementById('rpStart');
+    const rpPrev = document.getElementById('rpPrev');
+    const rpPlay = document.getElementById('rpPlay');
+    const rpNext = document.getElementById('rpNext');
+    const rpEnd = document.getElementById('rpEnd');
+    const rpSlider = document.getElementById('rpSlider');
+    const rpSpeed = document.getElementById('rpSpeed');
+    const rpView = document.getElementById('rpView');
+    const rpExit = document.getElementById('rpExit');
+    const histList = document.getElementById('histList');
+    const refreshHistBtn = document.getElementById('refreshHistBtn');
+
+    const state = {
+      sessionId: null,
+      seed: null,
+      swap: false,
+      opponent: 'v4',
+      view: null,
+      god: null,
+      turn: 0,
+      winner: null,
+      botValue: null,
+      botAction: null,
+      selected: -1,
+      halfMode: false,
+      queue: [], // [{from, to, half}]
+      paused: false,
+      stepping: false,
+      godMode: false,
+      timer: null,
+      cellSize: 28,
+      padX: 0,
+      padY: 0,
+      // Replay state
+      inReplay: false,
+      replayData: null,
+      replayIdx: 0,
+      replayPlaying: false,
+      replayTimer: null,
+    };
+
+    function getActiveView() {
+      if (state.inReplay && state.replayData) {
+        const f = state.replayData.frames[state.replayIdx];
+        if (!f) return null;
+        const mode = rpView.value;
+        return mode === 'v0' ? f.v0 : (mode === 'v1' ? f.v1 : f.god);
+      }
+      return (state.godMode || state.winner !== null) && state.god ? state.god : state.view;
+    }
+
+    function updateHud() {
+      const v = state.inReplay && state.replayData
+        ? state.replayData.frames[state.replayIdx]?.god
+        : state.view;
+      if (!v) return;
+      const curTurn = state.inReplay && state.replayData
+        ? state.replayData.frames[state.replayIdx].turn
+        : state.turn;
+      const curBotVal = state.inReplay && state.replayData
+        ? state.replayData.frames[state.replayIdx].botValue
+        : state.botValue;
+      const curOpp = state.inReplay && state.replayData ? state.replayData.opponent : state.opponent;
+
+      const officialTurn = Math.floor(curTurn / 2);
+      document.getElementById('turnDisplay').textContent = state.inReplay
+        ? `回放 T${officialTurn} (${state.replayIdx}/${state.replayData.frames.length - 1})`
+        : `Turn ${officialTurn} (${curTurn}步)`;
+      const remSteps = 50 - (curTurn % 50 || 50);
+      document.getElementById('cycleCountdown').textContent = `${Math.ceil(remSteps / 2)} 回合 (${remSteps}步)`;
+      document.getElementById('queueCount').textContent = state.inReplay ? '回放模式' : `${state.queue.length} 步`;
+
+      const s0 = v.scores?.[0] || { total: 0, tiles: 0 };
+      const s1 = v.scores?.[1] || { total: 0, tiles: 0 };
+      document.getElementById('myArmy').textContent = s0.total;
+      document.getElementById('myTiles').textContent = s0.tiles;
+      document.getElementById('oppArmy').textContent = s1.total;
+      document.getElementById('oppTiles').textContent = s1.tiles;
+      document.getElementById('oppLabel').textContent = curOpp === 'v4' ? '🔴 V4 (红方)' : '🔴 老北辰 (红方)';
+
+      const tot = Math.max(1, s0.total + s1.total);
+      document.getElementById('armyBar').style.width = `${(s0.total / tot * 100).toFixed(1)}%`;
+
+      const dot = document.getElementById('statusDot');
+      const st = document.getElementById('statusText');
+      if (state.inReplay) {
+        dot.className = 'status-dot paused';
+        st.textContent = `🎬 回放 · Seed #${state.replayData.seed}`;
+      } else if (state.winner !== null) {
+        dot.className = 'status-dot over';
+        st.textContent = state.winner === 0 ? '🏆 你赢了！' : `💀 ${curOpp === 'v4' ? 'V4' : '老北辰'} 斩杀获胜`;
+      } else if (state.paused || Number(speedSelect.value) === 0) {
+        dot.className = 'status-dot paused';
+        st.textContent = '已暂停 / 单步模式';
+      } else {
+        dot.className = 'status-dot';
+        st.textContent = '实时对战中';
+      }
+      pauseBtn.textContent = state.paused ? '▶ 继续' : '⏸ 暂停';
+
+      halfToggle.textContent = `½ 半兵模式: ${state.halfMode ? '开' : '关'} (Z)`;
+      halfToggle.classList.toggle('active', state.halfMode);
+      godToggle.textContent = `👁️ 上帝视角: ${state.godMode ? '开' : '关'}`;
+      godToggle.classList.toggle('active', state.godMode);
+
+      const bvEl = document.getElementById('botValText');
+      if (curOpp !== 'v4') {
+        bvEl.textContent = '规则脚本无价值头';
+      } else if ((state.inReplay || state.godMode || state.winner !== null) && typeof curBotVal === 'number') {
+        const pct = ((curBotVal + 1) * 50).toFixed(1);
+        bvEl.textContent = `${curBotVal >= 0 ? '+' : ''}${curBotVal.toFixed(2)} (红方估胜 ${pct}%)`;
+      } else {
+        bvEl.textContent = '对局中隐藏';
+      }
+    }
+
+    function resizeAndDraw() {
+      const v = getActiveView();
+      if (!v) return;
+      const rect = canvasBox.getBoundingClientRect();
+      const availW = Math.max(200, rect.width - 20);
+      const availH = Math.max(200, rect.height - 20);
+      const cell = Math.max(16, Math.floor(Math.min(availW / v.width, availH / v.height)));
+      state.cellSize = cell;
+      const boardW = cell * v.width;
+      const boardH = cell * v.height;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = boardW * dpr;
+      canvas.height = boardH * dpr;
+      canvas.style.width = `${boardW}px`;
+      canvas.style.height = `${boardH}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawBoard();
+    }
+
+    function drawBoard() {
+      const v = getActiveView();
+      if (!v) return;
+      const { width: W, height: H, terrain, armies, cities, generals, swamps } = v;
+      const citySet = new Set(cities || []);
+      const swampSet = new Set(swamps || []);
+      const gen0 = generals?.[0] ?? -1;
+      const gen1 = generals?.[1] ?? -1;
+      const cs = state.cellSize;
+
+      ctx.fillStyle = '#11161f';
+      ctx.fillRect(0, 0, W * cs, H * cs);
+
+      for (let i = 0; i < W * H; i++) {
+        const x = (i % W) * cs;
+        const y = Math.floor(i / W) * cs;
+        const t = terrain[i];
+        const a = armies[i];
+        const isCity = citySet.has(i);
+        const isSwamp = swampSet.has(i);
+
+        let bg = '#dcdcdc'; // neutral visible land (authentic Generals light grey, darkened slightly for eye comfort)
+        if (t === -3) bg = '#1e2631';      // fog
+        else if (t === -4) bg = '#151b24'; // fog obstacle (mountain or hidden city)
+        else if (t === -2) bg = '#48515e'; // mountain
+        else if (t === -1) bg = isCity ? '#6f7885' : (isSwamp ? '#55604d' : '#a8b0bc');
+        else if (t === 0) bg = '#2b77e5';  // human blue
+        else if (t === 1) bg = '#d94842';  // V4 red
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(x + 1, y + 1, cs - 2, cs - 2);
+
+        // Mountain triangle
+        if (t === -2 || t === -4) {
+          ctx.fillStyle = t === -2 ? '#232933' : '#2a3444';
+          ctx.beginPath();
+          ctx.moveTo(x + cs * 0.5, y + cs * 0.22);
+          ctx.lineTo(x + cs * 0.8, y + cs * 0.78);
+          ctx.lineTo(x + cs * 0.2, y + cs * 0.78);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // City tower ring
+        if (isCity && t !== -3 && t !== -4) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+          ctx.lineWidth = Math.max(1.5, cs * 0.08);
+          ctx.strokeRect(x + cs * 0.14, y + cs * 0.14, cs * 0.72, cs * 0.72);
+        }
+
+        // General crown
+        if (i === gen0 || i === gen1) {
+          ctx.strokeStyle = '#ffd644';
+          ctx.lineWidth = Math.max(2, cs * 0.09);
+          ctx.strokeRect(x + 2, y + 2, cs - 4, cs - 4);
+          ctx.fillStyle = '#ffd644';
+          ctx.font = `bold ${Math.max(9, Math.floor(cs * 0.34))}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('★', x + cs * 0.82, y + 1);
+        }
+
+        // Army count
+        if (a > 0 && t !== -3 && t !== -4 && t !== -2) {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `700 ${Math.max(10, Math.floor(cs * 0.42))}px ui-monospace, monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(a), x + cs / 2, y + cs / 2 + 1);
+        }
+      }
+
+      // Draw replay move arrows (blue = you, red = V4)
+      const drawArrow = (m, color) => {
+        if (!m) return;
+        const x1 = (m.from % W + 0.5) * cs;
+        const y1 = (Math.floor(m.from / W) + 0.5) * cs;
+        const x2 = (m.to % W + 0.5) * cs;
+        const y2 = (Math.floor(m.to / W) + 0.5) * cs;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = Math.max(2.5, cs * 0.12);
+        ctx.setLineDash(m.half ? [4, 3] : []);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        const hl = cs * 0.28;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - hl * Math.cos(ang - 0.5), y2 - hl * Math.sin(ang - 0.5));
+        ctx.lineTo(x2 - hl * Math.cos(ang + 0.5), y2 - hl * Math.sin(ang + 0.5));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+
+      if (state.inReplay && state.replayData) {
+        const f = state.replayData.frames[state.replayIdx];
+        if (f) {
+          if (rpView.value !== 'v1') drawArrow(f.hMove, '#58d5f7');
+          if (rpView.value !== 'v0') drawArrow(f.bMove, '#ff7b72');
+        }
+        return;
+      }
+
+      // Draw queued moves as glowing arrows
+      if (state.queue.length > 0) {
+        for (let k = 0; k < state.queue.length; k++) {
+          const m = state.queue[k];
+          drawArrow(m, m.half ? '#ffd644' : '#58d5f7');
+        }
+      }
+
+      // Draw selected tile highlight
+      if (state.selected >= 0 && state.selected < W * H) {
+        const sx = (state.selected % W) * cs;
+        const sy = Math.floor(state.selected / W) * cs;
+        ctx.strokeStyle = state.halfMode ? '#ffd644' : '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(sx + 1.5, sy + 1.5, cs - 3, cs - 3);
+        if (state.halfMode) {
+          ctx.fillStyle = 'rgba(0,0,0,0.68)';
+          ctx.fillRect(sx + 2, sy + 2, cs - 4, Math.max(12, cs * 0.42));
+          ctx.fillStyle = '#ffd644';
+          ctx.font = `700 ${Math.max(9, Math.floor(cs * 0.34))}px monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('50%', sx + cs / 2, sy + 3);
+        }
+      }
+    }
+
+    function stopTimer() {
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+      }
+    }
+
+    function resetTimer() {
+      stopTimer();
+      const ms = Number(speedSelect.value);
+      if (ms > 0 && !state.paused && state.winner === null && state.sessionId) {
+        state.timer = setInterval(() => doStep(), ms);
+      }
+    }
+
+    async function startNewGame(forceRandom = false) {
+      exitReplay();
+      stopTimer();
+      endBanner.classList.remove('show');
+      const rawSeed = forceRandom ? '' : seedInput.value.trim();
+      const seed = rawSeed ? Number(rawSeed) : Math.floor(1000 + Math.random() * 90000);
+      const swap = swapChk.checked;
+      const opponent = oppSelect.value;
+
+      const res = await fetch('/api/play/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seed, swap, opponent, arena: 'official' }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || '开局失败');
+        return;
+      }
+      state.sessionId = data.sessionId;
+      state.seed = data.seed;
+      state.swap = data.swap;
+      state.opponent = data.opponent;
+      state.view = data.view;
+      state.god = data.god;
+      state.turn = data.turn;
+      state.winner = data.winner;
+      state.botValue = null;
+      state.queue = [];
+      state.halfMode = false;
+      state.paused = false;
+      state.selected = data.view.generals?.[0] ?? -1;
+
+      document.getElementById('mapInfo').textContent = `官方 1v1 · #${data.seed} · ${data.view.width}×${data.view.height}`;
+      updateHud();
+      resizeAndDraw();
+      resetTimer();
+      canvas.focus();
+    }
+
+    function popValidQueuedMove() {
+      const v = state.view;
+      if (!v) return null;
+      while (state.queue.length > 0) {
+        const m = state.queue.shift();
+        // Check if tile is currently ours with >= 2 army; if not (e.g. lost tile), skip invalid queued step
+        if (v.terrain[m.from] === 0 && v.armies[m.from] > 1) {
+          return m;
+        }
+      }
+      return null;
+    }
+
+    async function doStep() {
+      if (!state.sessionId || state.winner !== null || state.stepping) return;
+      state.stepping = true;
+      try {
+        const move = popValidQueuedMove();
+        const res = await fetch('/api/play/step', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId: state.sessionId, move, reveal: state.godMode }),
+        });
+        const data = await res.json();
+        if (!res.ok) return;
+        state.view = data.view;
+        if (data.god) state.god = data.god;
+        state.turn = data.turn;
+        state.winner = data.winner;
+        state.botValue = data.botValue;
+        state.botAction = data.botAction;
+
+        updateHud();
+        drawBoard();
+
+        if (state.winner !== null) {
+          stopTimer();
+          loadHistory();
+          const s0 = state.view.scores[0];
+          const s1 = state.view.scores[1];
+          const officialT = Math.floor(state.turn / 2);
+          endTitle.textContent = state.winner === 0 ? '🏆 你赢了！' : `💀 ${state.opponent === 'v4' ? 'V4' : '老北辰'} 赢了`;
+          endDesc.textContent = `Seed #${state.seed} · 第 ${officialT} 回合 (${state.turn} 步) 终结。蓝方 ${s0.total}兵/${s0.tiles}格 vs 红方 ${s1.total}兵/${s1.tiles}格。终局全图已自动解锁。`;
+          endBanner.classList.add('show');
+        }
+      } finally {
+        state.stepping = false;
+      }
+    }
+
+    function enqueueDirection(dx, dy) {
+      const v = state.view;
+      if (!v || state.winner !== null) return;
+      const cur = state.selected;
+      if (cur < 0) return;
+      const x = cur % v.width;
+      const y = Math.floor(cur / v.width);
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || nx >= v.width || ny < 0 || ny >= v.height) return;
+      const to = ny * v.width + nx;
+      if (v.terrain[to] === -2) return; // visible mountain
+      state.queue.push({ from: cur, to, half: state.halfMode });
+      state.selected = to;
+      state.halfMode = false;
+      updateHud();
+      drawBoard();
+      if (Number(speedSelect.value) === 0 || state.paused) {
+        doStep();
+      }
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      if (state.inReplay) return;
+      const v = state.view;
+      if (!v || state.winner !== null) return;
+      const rect = canvas.getBoundingClientRect();
+      const gx = Math.floor((e.clientX - rect.left) / state.cellSize);
+      const gy = Math.floor((e.clientY - rect.top) / state.cellSize);
+      if (gx < 0 || gx >= v.width || gy < 0 || gy >= v.height) return;
+      const idx = gy * v.width + gx;
+
+      // If clicking an adjacent tile to current selection, enqueue move!
+      if (state.selected >= 0) {
+        const sx = state.selected % v.width;
+        const sy = Math.floor(state.selected / v.width);
+        if (Math.abs(sx - gx) + Math.abs(sy - gy) === 1 && v.terrain[idx] !== -2) {
+          // Only auto-move if selected is ours or already chained in queue
+          const isOursOrChained = v.terrain[state.selected] === 0 || state.queue.some(m => m.to === state.selected);
+          if (isOursOrChained) {
+            enqueueDirection(gx - sx, gy - sy);
+            return;
+          }
+        }
+      }
+
+      if (idx === state.selected) {
+        state.halfMode = !state.halfMode;
+      } else {
+        state.selected = idx;
+        state.halfMode = false;
+      }
+      updateHud();
+      drawBoard();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+      const k = e.key.toLowerCase();
+      if (state.inReplay) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setReplayFrame(state.replayIdx - (e.shiftKey ? 10 : 1)); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); setReplayFrame(state.replayIdx + (e.shiftKey ? 10 : 1)); }
+        else if (e.key === ' ') { e.preventDefault(); toggleReplayPlay(); }
+        else if (e.key === 'Escape') { e.preventDefault(); exitReplay(); }
+        return;
+      }
+      if (k === 'w' || e.key === 'ArrowUp') { e.preventDefault(); enqueueDirection(0, -1); }
+      else if (k === 's' || e.key === 'ArrowDown') { e.preventDefault(); enqueueDirection(0, 1); }
+      else if (k === 'a' || e.key === 'ArrowLeft') { e.preventDefault(); enqueueDirection(-1, 0); }
+      else if (k === 'd' || e.key === 'ArrowRight') { e.preventDefault(); enqueueDirection(1, 0); }
+      else if (k === 'z' || k === 'f') {
+        e.preventDefault();
+        state.halfMode = !state.halfMode;
+        updateHud(); drawBoard();
+      } else if (k === 'q') {
+        e.preventDefault();
+        state.queue = [];
+        updateHud(); drawBoard();
+      } else if (k === 'e') {
+        e.preventDefault();
+        const popped = state.queue.pop();
+        if (popped) state.selected = popped.from;
+        updateHud(); drawBoard();
+      } else if (k === 'g') {
+        e.preventDefault();
+        if (state.view?.generals?.[0] >= 0) {
+          state.selected = state.view.generals[0];
+          state.halfMode = false;
+          updateHud(); drawBoard();
+        }
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        state.selected = -1;
+        state.halfMode = false;
+        updateHud(); drawBoard();
+      } else if (k === 'p') {
+        e.preventDefault();
+        state.paused = !state.paused;
+        updateHud();
+        resetTimer();
+      } else if (k === '.' || e.key === 'Enter') {
+        e.preventDefault();
+        doStep();
+      }
+    });
+
+    newGameBtn.addEventListener('click', () => startNewGame(false));
+    bannerNewBtn.addEventListener('click', () => startNewGame(true));
+    bannerCloseBtn.addEventListener('click', () => endBanner.classList.remove('show'));
+    pauseBtn.addEventListener('click', () => {
+      state.paused = !state.paused;
+      updateHud();
+      resetTimer();
+    });
+    stepBtn.addEventListener('click', () => doStep());
+    speedSelect.addEventListener('change', () => {
+      updateHud();
+      resetTimer();
+    });
+    halfToggle.addEventListener('click', () => {
+      state.halfMode = !state.halfMode;
+      updateHud(); drawBoard();
+    });
+    clearQBtn.addEventListener('click', () => {
+      state.queue = [];
+      updateHud(); drawBoard();
+    });
+    godToggle.addEventListener('click', async () => {
+      state.godMode = !state.godMode;
+      if (state.godMode && !state.god && state.sessionId) {
+        const res = await fetch('/api/play/god?sessionId=' + encodeURIComponent(state.sessionId));
+        if (res.ok) {
+          const d = await res.json();
+          state.god = d.god;
+        }
+      }
+      updateHud();
+      drawBoard();
+    });
+
+    // ---- Replay Logic ----
+    function stopReplayTimer() {
+      if (state.replayTimer) { clearInterval(state.replayTimer); state.replayTimer = null; }
+      state.replayPlaying = false;
+      rpPlay.textContent = '▶ 播放';
+    }
+
+    function setReplayFrame(idx) {
+      if (!state.replayData) return;
+      const max = state.replayData.frames.length - 1;
+      state.replayIdx = Math.max(0, Math.min(max, idx));
+      rpSlider.value = String(state.replayIdx);
+      updateHud();
+      drawBoard();
+    }
+
+    function toggleReplayPlay() {
+      if (!state.inReplay || !state.replayData) return;
+      if (state.replayPlaying) {
+        stopReplayTimer();
+      } else {
+        if (state.replayIdx >= state.replayData.frames.length - 1) setReplayFrame(0);
+        state.replayPlaying = true;
+        rpPlay.textContent = '⏸ 暂停';
+        const ms = Number(rpSpeed.value) || 125;
+        state.replayTimer = setInterval(() => {
+          if (state.replayIdx >= state.replayData.frames.length - 1) {
+            stopReplayTimer();
+            return;
+          }
+          setReplayFrame(state.replayIdx + 1);
+        }, ms);
+      }
+    }
+
+    function exitReplay() {
+      stopReplayTimer();
+      state.inReplay = false;
+      state.replayData = null;
+      replayBar.classList.remove('show');
+      if (state.view) {
+        document.getElementById('mapInfo').textContent = `官方 1v1 · #${state.seed} · ${state.view.width}×${state.view.height}`;
+        updateHud();
+        resizeAndDraw();
+      }
+    }
+
+    async function openReplayById(id) {
+      if (!id) return;
+      stopTimer();
+      state.paused = true;
+      endBanner.classList.remove('show');
+      const res = await fetch('/api/play/replay?id=' + encodeURIComponent(id));
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || '无法加载回放');
+        return;
+      }
+      stopReplayTimer();
+      state.inReplay = true;
+      state.replayData = data;
+      state.replayIdx = 0;
+      rpSlider.max = String(Math.max(0, data.frames.length - 1));
+      rpSlider.value = '0';
+      replayBar.classList.add('show');
+      document.getElementById('mapInfo').textContent = `🎬 回放 · #${data.seed} · ${data.width}×${data.height} (${data.turns}步)`;
+      loadHistory();
+      updateHud();
+      resizeAndDraw();
+      toggleReplayPlay();
+    }
+
+    async function loadHistory() {
+      try {
+        const res = await fetch('/api/play/history');
+        if (!res.ok) return;
+        const { games } = await res.json();
+        if (!games || games.length === 0) {
+          histList.innerHTML = '<div class="small">暂无录像，打完或点「回放本局」会自动保存</div>';
+          return;
+        }
+        histList.innerHTML = '';
+        for (const g of games) {
+          const btn = document.createElement('button');
+          btn.className = 'hist-item mono';
+          const tag = g.winner === 0
+            ? '<span class="win-tag">蓝胜</span>'
+            : (g.winner === 1 ? '<span class="lose-tag">红胜</span>' : '<span class="prog-tag">中途</span>');
+          const opp = g.opponent === 'v4' ? 'V4' : '老北辰';
+          btn.innerHTML = `<span>#${g.seed} · vs ${opp} · ${g.turns}步</span>${tag}`;
+          btn.addEventListener('click', () => openReplayById(g.id));
+          histList.appendChild(btn);
+        }
+      } catch {}
+    }
+
+    replayCurBtn.addEventListener('click', () => openReplayById(state.sessionId));
+    bannerReplayBtn.addEventListener('click', () => openReplayById(state.sessionId));
+    rpStart.addEventListener('click', () => { stopReplayTimer(); setReplayFrame(0); });
+    rpPrev.addEventListener('click', () => { stopReplayTimer(); setReplayFrame(state.replayIdx - 1); });
+    rpPlay.addEventListener('click', () => toggleReplayPlay());
+    rpNext.addEventListener('click', () => { stopReplayTimer(); setReplayFrame(state.replayIdx + 1); });
+    rpEnd.addEventListener('click', () => { stopReplayTimer(); setReplayFrame((state.replayData?.frames.length || 1) - 1); });
+    rpSlider.addEventListener('input', () => { stopReplayTimer(); setReplayFrame(Number(rpSlider.value)); });
+    rpSpeed.addEventListener('change', () => {
+      if (state.replayPlaying) { stopReplayTimer(); toggleReplayPlay(); }
+    });
+    rpView.addEventListener('change', () => drawBoard());
+    rpExit.addEventListener('click', () => exitReplay());
+    refreshHistBtn.addEventListener('click', () => loadHistory());
+
+    window.addEventListener('resize', resizeAndDraw);
+    loadHistory();
+    startNewGame(true);
+  </script>
+</body>
+</html>

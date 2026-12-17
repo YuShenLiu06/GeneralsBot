@@ -48,6 +48,133 @@ const LIVE_MODEL_PATH = existsSync(join(HERE, 'model_bc_v4_pro.pt'))
     : join(HERE, 'model_bc_v2.pt'));
 const TEACHER_INDEX_PATH = join(HERE, 'teacher_256_index.json');
 const STUDIO_HTML_PATH = join(HERE, 'replay_studio.html');
+const PLAY_HTML_PATH = join(HERE, 'play_v4.html');
+const HUMAN_REPLAYS_PATH = join(HERE, 'replay_human_games.json');
+
+// 交互式人机实战会话（最多保留最近 6 局活跃）
+const playSessions = new Map();
+let playSeq = 1;
+
+function loadHumanReplays() {
+  if (!existsSync(HUMAN_REPLAYS_PATH)) return [];
+  try {
+    const arr = JSON.parse(readFileSync(HUMAN_REPLAYS_PATH, 'utf8'));
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHumanReplay(session) {
+  if (!session || !session.moves || session.moves.length === 0) return;
+  const list = loadHumanReplays().filter(g => g.id !== session.sessionId);
+  const v0 = session.arena.view(0);
+  list.unshift({
+    id: session.sessionId,
+    createdAt: session.createdAt,
+    seed: session.seed,
+    swap: session.swap,
+    opponent: session.opponent,
+    arena: session.arenaKind,
+    width: v0.width,
+    height: v0.height,
+    winner: session.arena.winner,
+    turns: session.moves.length,
+    finalScores: v0.scores,
+    moves: session.moves,
+  });
+  writeFileSync(HUMAN_REPLAYS_PATH, JSON.stringify(list.slice(0, 30)));
+}
+
+function buildHumanReplayFrames(rec) {
+  const arena = makeArena(normalizeArena(rec.arena, 'official'), {
+    seed: rec.seed,
+    swap: Boolean(rec.swap),
+    width: rec.width,
+    height: rec.height,
+  });
+  const frames = [];
+  const pushFrame = (hMove, bMove, botValue) => {
+    const v0 = arena.view(0);
+    const v1 = arena.view(1);
+    frames.push({
+      turn: arena.turn,
+      v0,
+      v1,
+      god: mergeGodView(v0, v1),
+      hMove,
+      bMove,
+      botValue,
+    });
+  };
+  pushFrame(null, null, null);
+  for (const row of rec.moves) {
+    const [hf, ht, hh, bf, bt, bh, bv] = row;
+    const hMove = hf >= 0 && ht >= 0 ? {from: hf, to: ht, half: Boolean(hh)} : null;
+    const bMove = bf >= 0 && bt >= 0 ? {from: bf, to: bt, half: Boolean(bh)} : null;
+    arena.step([hMove, bMove]);
+    pushFrame(hMove, bMove, typeof bv === 'number' ? bv : null);
+  }
+  return {
+    id: rec.id,
+    seed: rec.seed,
+    swap: Boolean(rec.swap),
+    opponent: rec.opponent,
+    arena: rec.arena,
+    width: rec.width,
+    height: rec.height,
+    winner: rec.winner,
+    turns: rec.moves.length,
+    frames,
+  };
+}
+
+function mergeGodView(v0, v1) {
+  const n = v0.width * v0.height;
+  const terrain = new Array(n);
+  const armies = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const t0 = v0.terrain[i];
+    const t1 = v1.terrain[i];
+    if (t0 >= -2) {
+      terrain[i] = t0;
+      armies[i] = v0.armies[i];
+    } else if (t1 >= -2) {
+      terrain[i] = t1;
+      armies[i] = v1.armies[i];
+    } else {
+      terrain[i] = t0;
+      armies[i] = 0;
+    }
+  }
+  const citySet = new Set([...(v0.cities || []), ...(v1.cities || [])]);
+  return {
+    width: v0.width,
+    height: v0.height,
+    turn: v0.turn,
+    terrain,
+    armies,
+    cities: [...citySet],
+    swamps: v0.swamps || [],
+    generals: [v0.generals[0] >= 0 ? v0.generals[0] : v1.generals[0], v1.generals[1] >= 0 ? v1.generals[1] : v0.generals[1]],
+    scores: v0.scores,
+  };
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', chunk => {
+      raw += chunk;
+      if (raw.length > 100_000) reject(new Error('Body too large'));
+    });
+    req.on('end', () => {
+      try { resolve(raw ? JSON.parse(raw) : {}); }
+      catch (e) { reject(e); }
+    });
+    req.on('error', reject);
+  });
+}
 
 const OPPONENTS = [
   ['challenger', createChallenger],
@@ -462,6 +589,171 @@ const server = http.createServer(async (req, res) => {
         'Pragma': 'no-cache',
       });
       res.end(html);
+      return;
+    }
+
+    if (p === '/play') {
+      const html = readFileSync(PLAY_HTML_PATH, 'utf8');
+      res.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+        'Pragma': 'no-cache',
+      });
+      res.end(html);
+      return;
+    }
+
+    if (p === '/api/play/start' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const seed = Math.max(1, Math.min(999999, Number(body.seed) || Math.floor(1000 + Math.random() * 90000)));
+      const swap = Boolean(body.swap);
+      const opponent = body.opponent === 'legacy' ? 'legacy' : 'v4';
+      const arenaKind = normalizeArena(body.arena, 'official');
+      const {width, height} = dimsForSeed(seed);
+      const arena = makeArena(arenaKind, {seed, swap, width, height});
+      const sessionId = `play_${Date.now()}_${playSeq++}`;
+      const session = {
+        sessionId,
+        createdAt: new Date().toISOString(),
+        seed,
+        swap,
+        opponent,
+        arenaKind,
+        arena,
+        botTracker: opponent === 'v4' ? createTracker() : null,
+        legacyBot: opponent === 'legacy' ? createBot() : null,
+        moves: [],
+      };
+      playSessions.set(sessionId, session);
+      if (playSessions.size > 6) {
+        const oldest = playSessions.keys().next().value;
+        playSessions.delete(oldest);
+      }
+      const v0 = arena.view(0);
+      const v1 = arena.view(1);
+      sendJson(res, 200, {
+        sessionId,
+        seed,
+        swap,
+        opponent,
+        arena: arenaKind,
+        turn: arena.turn,
+        winner: arena.winner,
+        view: v0,
+        god: mergeGodView(v0, v1),
+      });
+      return;
+    }
+
+    if (p === '/api/play/god') {
+      const sid = u.searchParams.get('sessionId');
+      const session = playSessions.get(sid);
+      if (!session) {
+        sendJson(res, 404, {error: '对局会话已过期，请新开一局'});
+        return;
+      }
+      sendJson(res, 200, {god: mergeGodView(session.arena.view(0), session.arena.view(1))});
+      return;
+    }
+
+    if (p === '/api/play/step' && req.method === 'POST') {
+      const body = await readJsonBody(req);
+      const session = playSessions.get(body.sessionId);
+      if (!session) {
+        sendJson(res, 404, {error: '对局会话已过期，请新开一局'});
+        return;
+      }
+      const {arena, opponent, botTracker, legacyBot} = session;
+      let botMove = null;
+      let botValue = null;
+      if (arena.winner === null) {
+        const v1 = arena.view(1);
+        if (opponent === 'v4') {
+          const planes1 = botTracker.encodePlanes(v1);
+          const mask1 = buildActionMask(v1);
+          const res1 = await new Promise((resolve, reject) => {
+            inferQueue = inferQueue.then(() => callInfer({h: v1.height, w: v1.width, planes: planes1, mask: mask1}))
+              .then(resolve, reject);
+          });
+          botMove = decodeAction(res1.action, v1.width, v1.height);
+          botTracker.recordMove(botMove);
+          botValue = typeof res1.value === 'number' ? res1.value : null;
+        } else {
+          botMove = legacyBot(v1);
+        }
+        const hm = body.move && Number.isInteger(body.move.from) && Number.isInteger(body.move.to)
+          ? {from: body.move.from, to: body.move.to, half: Boolean(body.move.half)}
+          : null;
+        session.moves.push([
+          hm ? hm.from : -1,
+          hm ? hm.to : -1,
+          hm?.half ? 1 : 0,
+          botMove ? botMove.from : -1,
+          botMove ? botMove.to : -1,
+          botMove?.half ? 1 : 0,
+          botValue !== null ? Math.round(botValue * 1000) / 1000 : null,
+        ]);
+        arena.step([hm, botMove]);
+        if (arena.winner !== null) {
+          saveHumanReplay(session);
+        }
+      }
+      const v0 = arena.view(0);
+      const v1 = arena.view(1);
+      const reveal = Boolean(body.reveal) || arena.winner !== null;
+      sendJson(res, 200, {
+        turn: arena.turn,
+        winner: arena.winner,
+        view: v0,
+        god: reveal ? mergeGodView(v0, v1) : null,
+        botValue,
+        botAction: reveal ? botMove : null,
+      });
+      return;
+    }
+
+    if (p === '/api/play/history') {
+      const saved = loadHumanReplays().map(g => ({
+        id: g.id,
+        createdAt: g.createdAt,
+        seed: g.seed,
+        swap: g.swap,
+        opponent: g.opponent,
+        width: g.width,
+        height: g.height,
+        winner: g.winner,
+        turns: g.turns,
+      }));
+      sendJson(res, 200, {games: saved});
+      return;
+    }
+
+    if (p === '/api/play/replay') {
+      const id = u.searchParams.get('id');
+      let rec = null;
+      const live = playSessions.get(id);
+      if (live) {
+        const v0 = live.arena.view(0);
+        if (live.moves.length > 0) saveHumanReplay(live);
+        rec = {
+          id: live.sessionId,
+          seed: live.seed,
+          swap: live.swap,
+          opponent: live.opponent,
+          arena: live.arenaKind,
+          width: v0.width,
+          height: v0.height,
+          winner: live.arena.winner,
+          moves: live.moves,
+        };
+      } else {
+        rec = loadHumanReplays().find(g => g.id === id) || null;
+      }
+      if (!rec) {
+        sendJson(res, 404, {error: '未找到该局回放记录'});
+        return;
+      }
+      sendJson(res, 200, buildHumanReplayFrames(rec));
       return;
     }
 
